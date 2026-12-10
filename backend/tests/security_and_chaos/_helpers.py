@@ -44,12 +44,11 @@ def intended_roles(route: APIRoute):
 
 
 def operations():
-    """Every (route, method) of the application: the routers are read directly because newer FastAPI wraps included routers."""
-    from app.routers import (admin, appointments, auth, billing, catalog, clinical_intel, dashboard, doctors, employees, health_history, lab, patient_assistant, patient_portal,
-                             patients, pharmacy, prescriptions, profile, reports, trainee, referrals, hospital, access, patient_registry, opd, nursing, emergency, ipd, referral_requests)
-    from app.main import health_check
-    routers = [m.router for m in (auth, admin, patients, doctors, employees, reports, appointments, prescriptions, pharmacy, patient_portal, dashboard, catalog, lab,
-                                  billing, profile, health_history, clinical_intel, patient_assistant, trainee, referrals, hospital, access, patient_registry, opd, nursing, emergency, ipd, referral_requests)] + [doctors.directory]
+    """Every (route, method) of the application. The routers are taken from the application itself (every router that main.py includes), so a router added later is covered
+    automatically: nothing here has to be edited, and nothing can be forgotten. (Newer FastAPI wraps included routers, so the original router is read.)"""
+    from app.main import app, health_check
+    routers = [r.original_router for r in app.routes if type(r).__name__ == "_IncludedRouter"]
+    assert routers, "no included routers found: the FastAPI version changed how routers are kept"
     for router in routers:
         for route in router.routes:
             if isinstance(route, APIRoute):
@@ -70,5 +69,6 @@ def all_actors(client, world):
     client.post("/api/admin/doctors", headers=world.admin, json={"email": "intern@hospital.example.com", "full_name": "Intern Person", "password": PASSWORD,
                                                                 "department_id": world.department_id, "grade": "INTERN", "supervisor_id": world.doctor_id})
     client.post("/api/admin/nurses", headers=world.admin, json={"email": "nurse@hospital.example.com", "full_name": "Nurse Person", "password": PASSWORD})
+    client.post("/api/admin/radiology-staff", headers=world.admin, json={"email": "rad@hospital.example.com", "full_name": "Radiology Person", "password": PASSWORD, "staff_type": "RADIOLOGIST"})
     return {"none": {}, "ADMIN": world.admin, "DOCTOR": world.doctor, "EMPLOYEE": world.employee, "PATIENT": world.patient, "PHARMACY": world.pharmacy,
-            "LAB": login(client, "lab@hospital.example.com"), "INTERN": login(client, "intern@hospital.example.com"), "NURSE": login(client, "nurse@hospital.example.com")}
+            "LAB": login(client, "lab@hospital.example.com"), "INTERN": login(client, "intern@hospital.example.com"), "NURSE": login(client, "nurse@hospital.example.com"), "RADIOLOGY": login(client, "rad@hospital.example.com")}

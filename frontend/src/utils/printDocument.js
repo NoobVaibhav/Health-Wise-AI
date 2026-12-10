@@ -1,16 +1,12 @@
-// Opens a clean page with a bill or a receipt and the print dialog. Everything that comes from the server is escaped first.
+// Prints a clean page with a bill or a receipt. Everything that comes from the server is escaped first. Each function returns a promise of true (the print dialog opened) or false (it could not, and the person was told why).
+import { printHtml } from "./fileActions";
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = (n) => Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const STYLE = "body{font-family:Arial,sans-serif;margin:24px;color:#111}h1{font-size:20px;margin:0}h2{font-size:15px;margin:16px 0 6px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #ddd;padding:6px;text-align:left}td.n,th.n{text-align:right}.muted{color:#555;font-size:12px}.tot td{font-weight:bold}";
 
+/** Prints through a hidden frame (utils/fileActions.js), not a popup: a popup is refused after an await, on a phone and in an installed app, and with "noopener" it never even returned a window. */
 function open(title, body) {
-  const w = window.open("", "_blank", "noopener,width=800,height=900");
-  if (!w) return false;
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${STYLE}</style></head><body>${body}</body></html>`);
-  w.document.close();
-  w.focus();
-  w.print();
-  return true;
+  return printHtml(title, `<style>${STYLE}</style>${body}`);
 }
 
 const head = (h) => `<h1>${esc(h?.name || "Hospital")}</h1><p class="muted">${esc(h?.address || "")} ${esc(h?.phone || "")}${h?.gst_number ? ` &middot; GSTIN ${esc(h.gst_number)}` : ""}</p>`;

@@ -5,7 +5,8 @@ import { CheckCircle2, ScanLine } from "lucide-react";
 import useFetch from "../../hooks/useFetch";
 import useSave from "../../hooks/useSave";
 import { useAuth } from "../../context/AuthContext";
-import { addStudyFile, approveStudy, getRadiologyDashboard, getRadiologyOrder, getRadiologyWorklist, openStudyFile, reportStudy, scheduleStudy, startStudy } from "../../services/diagnosticsApi";
+import StudyFileLink from "../../components/StudyFileLink";
+import { addStudyFile, approveStudy, getRadiologyDashboard, getRadiologyOrder, getRadiologyWorklist, reportStudy, scheduleStudy, startStudy } from "../../services/diagnosticsApi";
 import { EmptyState, ErrorBox, Loading, PageTitle } from "../../components/Feedback";
 import { Button, Field, Input, Modal, Textarea, fmtUtc } from "../../components/ui";
 
@@ -82,7 +83,7 @@ function FilesDialog({ s, onClose }) {
   return (
     <Modal title={`Images and files: ${s.study}`} onClose={onClose}>
       <p className="mb-2 text-sm text-slate-600">JPG, PNG or PDF, up to 10 MB each. {s.patient_name} ({s.patient_code}): check the name before you attach.</p>
-      <ul className="mb-3 space-y-1">{(data?.files || []).map((f) => <li key={f.id}><button type="button" className="font-semibold text-brand-700 underline" onClick={() => openStudyFile(f.id)}>{f.filename}</button></li>)}</ul>
+      <ul className="mb-3 space-y-1">{(data?.files || []).map((f) => <li key={f.id}><StudyFileLink file={f} /></li>)}</ul>
       <input ref={input} type="file" accept=".jpg,.jpeg,.png,.pdf" aria-label="Choose a file" onChange={async (e) => { const file = e.target.files[0]; if (file && await run(() => addStudyFile(s.id, file), "File attached")) reload(); e.target.value = ""; }} disabled={busy} />
       {problem && <ErrorBox message={problem} />}
     </Modal>

@@ -2539,3 +2539,127 @@ CREATE TABLE radiology_reports (
 );
 
 
+
+-- ------------------------------------------------------------------ notifications and medicine reminders
+
+CREATE TABLE notifications (
+	id SERIAL NOT NULL,
+	recipient_user_id INTEGER NOT NULL,
+	type VARCHAR(40) NOT NULL,
+	category VARCHAR(20) NOT NULL,
+	title VARCHAR(200) NOT NULL,
+	body VARCHAR(500) NOT NULL,
+	data_json TEXT,
+	priority VARCHAR(8) NOT NULL,
+	status VARCHAR(10) NOT NULL,
+	lang VARCHAR(5) NOT NULL,
+	scheduled_for TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	sent_at TIMESTAMP WITHOUT TIME ZONE,
+	read_at TIMESTAMP WITHOUT TIME ZONE,
+	attempts INTEGER NOT NULL,
+	next_attempt_at TIMESTAMP WITHOUT TIME ZONE,
+	claimed_until TIMESTAMP WITHOUT TIME ZONE,
+	dedupe_key VARCHAR(120),
+	related_type VARCHAR(20),
+	related_id INTEGER,
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	updated_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(recipient_user_id) REFERENCES users (id),
+	UNIQUE (dedupe_key)
+);
+
+CREATE INDEX ix_notifications_category ON notifications (category);
+CREATE INDEX ix_notifications_due ON notifications (status, scheduled_for);
+CREATE INDEX ix_notifications_recipient_user_id ON notifications (recipient_user_id);
+CREATE INDEX ix_notifications_user_list ON notifications (recipient_user_id, status, scheduled_for);
+
+CREATE TABLE notification_deliveries (
+	id SERIAL NOT NULL,
+	notification_id INTEGER NOT NULL,
+	channel VARCHAR(10) NOT NULL,
+	status VARCHAR(10) NOT NULL,
+	attempts INTEGER NOT NULL,
+	next_attempt_at TIMESTAMP WITHOUT TIME ZONE,
+	error VARCHAR(200),
+	sent_at TIMESTAMP WITHOUT TIME ZONE,
+	PRIMARY KEY (id),
+	CONSTRAINT uq_delivery_notification_channel UNIQUE (notification_id, channel),
+	FOREIGN KEY(notification_id) REFERENCES notifications (id)
+);
+
+CREATE INDEX ix_notification_deliveries_notification_id ON notification_deliveries (notification_id);
+
+CREATE TABLE notification_preferences (
+	user_id INTEGER NOT NULL,
+	categories_json TEXT,
+	channels_json TEXT,
+	quiet_start VARCHAR(5) NOT NULL,
+	quiet_end VARCHAR(5) NOT NULL,
+	language VARCHAR(5) NOT NULL,
+	lead_times_json TEXT,
+	medicine_times_json TEXT,
+	show_details_on_lock_screen BOOLEAN NOT NULL,
+	daily_cap INTEGER NOT NULL,
+	updated_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	PRIMARY KEY (user_id),
+	FOREIGN KEY(user_id) REFERENCES users (id)
+);
+
+
+CREATE TABLE device_tokens (
+	id SERIAL NOT NULL,
+	user_id INTEGER NOT NULL,
+	platform VARCHAR(10) NOT NULL,
+	token TEXT NOT NULL,
+	token_hash VARCHAR(64) NOT NULL,
+	label VARCHAR(60),
+	is_active BOOLEAN NOT NULL,
+	last_seen TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	PRIMARY KEY (id),
+	CONSTRAINT uq_device_token_hash UNIQUE (token_hash),
+	FOREIGN KEY(user_id) REFERENCES users (id)
+);
+
+CREATE INDEX ix_device_tokens_user_id ON device_tokens (user_id);
+
+CREATE TABLE medicine_schedules (
+	id SERIAL NOT NULL,
+	patient_id INTEGER NOT NULL,
+	prescription_item_id INTEGER NOT NULL,
+	prescription_id INTEGER NOT NULL,
+	times_json TEXT,
+	start_date DATE,
+	end_date DATE,
+	status VARCHAR(14) NOT NULL,
+	reason VARCHAR(120),
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(patient_id) REFERENCES patients (id),
+	UNIQUE (prescription_item_id),
+	FOREIGN KEY(prescription_item_id) REFERENCES prescription_items (id),
+	FOREIGN KEY(prescription_id) REFERENCES prescriptions (id)
+);
+
+CREATE INDEX ix_medicine_schedules_patient_id ON medicine_schedules (patient_id);
+CREATE INDEX ix_medicine_schedules_prescription_id ON medicine_schedules (prescription_id);
+
+CREATE TABLE dose_events (
+	id SERIAL NOT NULL,
+	schedule_id INTEGER NOT NULL,
+	patient_id INTEGER NOT NULL,
+	due_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	status VARCHAR(10) NOT NULL,
+	snoozed_until TIMESTAMP WITHOUT TIME ZONE,
+	snooze_count INTEGER NOT NULL,
+	acted_at TIMESTAMP WITHOUT TIME ZONE,
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+	PRIMARY KEY (id),
+	CONSTRAINT uq_dose_schedule_time UNIQUE (schedule_id, due_at),
+	FOREIGN KEY(schedule_id) REFERENCES medicine_schedules (id),
+	FOREIGN KEY(patient_id) REFERENCES patients (id)
+);
+
+CREATE INDEX ix_dose_events_schedule_id ON dose_events (schedule_id);
+CREATE INDEX ix_dose_patient_due ON dose_events (patient_id, due_at);

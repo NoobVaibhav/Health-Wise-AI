@@ -30,7 +30,7 @@ export default function MyHealthHistory() {
   return (
     <div className="mx-auto max-w-4xl space-y-5">
       <Hero title="My health history" subtitle="This is the medical history your doctors keep for you: your medicines, allergies and illnesses. Any doctor who treats you can read it.">
-        <Link to="/emergency-card" target="_blank" className="inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-white bg-white px-5 py-2.5 text-base font-bold text-brand-800 shadow-md"><Printer size={18} /> Print my emergency card</Link>
+        <Link to="/emergency-card" className="inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-white bg-white px-5 py-2.5 text-base font-bold text-brand-800 shadow-md"><Printer size={18} /> Print my emergency card</Link>
       </Hero>
 
       <p className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-slate-700">

@@ -14,7 +14,7 @@ vi.mock("@capacitor/local-notifications", () => ({
   },
 }));
 import { LocalNotifications } from "@capacitor/local-notifications";
-import { REMINDER_URL, buildReminders, disableReminders, enableReminders, onReminderTap, reminderId, reminderText, remindersEnabled, syncReminders } from "./nativeNotifications";
+import { REMINDER_URL, buildReminders, disableReminders, enableReminders, onReminderTap, reminderId, reminderText, remindersEnabled, showTestReminder, syncReminders } from "./nativeNotifications";
 
 // 06 Nov 2026, 10:00 on the hospital's clock (UTC+5:30) = 04:30 UTC
 const NOW = new Date("2026-11-06T04:30:00Z");
@@ -130,6 +130,29 @@ describe("on the phone", () => {
     const stop = onReminderTap(() => {});
     stop();
     expect(LocalNotifications.addListener).not.toHaveBeenCalled();
+  });
+});
+
+describe("the test reminder", () => {
+  it("shows one generic reminder about 5 seconds from now, without switching reminders on", async () => {
+    const before = Date.now();
+    expect(await showTestReminder("en")).toBe("scheduled");
+    const [n] = h.scheduled;
+    expect(n.title).toBe(reminderText("en").title);
+    expect(n.body).toBe(reminderText("en").body);
+    expect(n.schedule.at.getTime() - before).toBeGreaterThanOrEqual(4000);
+    expect(n.schedule.at.getTime() - before).toBeLessThan(8000);
+    expect(n.schedule.allowWhileIdle).toBe(true);
+    expect(h.channels[0]).toMatchObject({ importance: 4, visibility: 0 });
+    expect(remindersEnabled()).toBe(false);
+  });
+
+  it("asks for permission when needed, and does nothing when it is refused or in a browser", async () => {
+    h.permission = "prompt"; h.willAllow = false;
+    expect(await showTestReminder()).toBe("denied");
+    expect(h.scheduled).toEqual([]);
+    h.native = false;
+    expect(await showTestReminder()).toBe("unsupported");
   });
 });
 

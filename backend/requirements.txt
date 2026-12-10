@@ -15,3 +15,6 @@ httpx>=0.27
 psycopg2-binary>=2.9
 reportlab>=4.1
 pytest>=8.0
+
+# Optional, only when real web push is switched on (see docs/NOTIFICATIONS.md):
+# pywebpush>=2.0

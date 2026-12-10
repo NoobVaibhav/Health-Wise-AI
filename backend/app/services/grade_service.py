@@ -99,6 +99,8 @@ def request_countersign(db: Session, kind: str, item_id: int, patient_id: int, d
                              summary=summary[:300], original_json=json.dumps(original) if original is not None else None)
     db.add(row)
     db.flush()
+    from app.services import notification_hooks
+    notification_hooks.countersign_requested(db, row)             # created inside the caller's own transaction: nothing is committed early
     return row
 
 

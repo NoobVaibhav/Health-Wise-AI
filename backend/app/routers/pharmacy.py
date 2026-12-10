@@ -11,7 +11,7 @@ from app.schemas.pharmacy import (
     DispenseRequest, DispensingOut, InventoryCreate, InventoryOut, InventoryUpdate,
 )
 from app.schemas.prescription import PrescriptionOut
-from app.services import audit_service, dashboard_service, dispensing_service, prescription_service, stock_service
+from app.services import audit_service, dashboard_service, dispensing_service, notification_hooks, prescription_service, stock_service
 from app.services.serializers import prescription_out
 from app.utils.validators import PathId, SearchText, one_of
 STATUS_FILTER = one_of("ACTIVE", "PARTIALLY_DISPENSED", "DISPENSED", "CANCELLED", "EXPIRED", "UNAVAILABLE", name="status")
@@ -57,6 +57,7 @@ def dispense(data: DispenseRequest, request: Request, user: User = Depends(pharm
     record = dispensing_service.dispense(db, _staff(db, user), data)
     audit_service.log_action(db, user, audit_service.MEDICINE_DISPENSED, "prescription", record.prescription_id,
                              request, f"item {record.prescription_item_id} qty {record.quantity_dispensed}")
+    notification_hooks.medicine_dispensed(db, record.item.prescription)
     return prescription_out(record.item.prescription, include_tests=False)
 
 

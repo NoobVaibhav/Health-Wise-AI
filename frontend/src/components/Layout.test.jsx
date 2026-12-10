@@ -8,7 +8,11 @@ vi.mock("../context/AuthContext", () => ({
   ROLE_HOME: { PATIENT: "/patient", DOCTOR: "/doctor" },
   useAuth: () => ({ user: mockUser, loading: false, logout: vi.fn() }),
 }));
-vi.mock("./DataViews", () => ({ Avatar: () => <span /> }));
+vi.mock("./DataViews", () => ({ Avatar: () => <span />, timeAgo: () => "just now" }));
+vi.mock("../services/notificationApi", () => ({
+  listNotifications: () => Promise.resolve({ rows: [], total: 0, unread: 0 }), getNotificationPreferences: () => Promise.resolve({ language: "en" }),
+  markNotificationRead: vi.fn(), markAllNotificationsRead: vi.fn(), dismissNotification: vi.fn(),
+}));
 import Layout from "./Layout";
 
 // a phone: the media query for the drawer matches

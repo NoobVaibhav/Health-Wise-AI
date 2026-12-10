@@ -9,7 +9,7 @@ import { TextToSpeech } from "@capacitor-community/text-to-speech";
 // Hindi/Marathi model, for example) plugs in with setNativeSpeechEngine(engine) and nothing else changes: the rest of the app only ever sees the browser's
 // SpeechRecognition shape that this file builds. Engine calls (all async):
 //   checkPermissions() / requestPermissions() -> { speechRecognition: "granted" | ... }      available() -> { available: boolean }
-//   start({ language, maxResults, partialResults, popup })      stop()      isListening() -> { isListening: boolean }
+//   start({ language, maxResults, partialResults, popup })      stop()      isListening() -> { listening: boolean }
 //   addListener("partialResults", fn({ matches: [text] }))  and  addListener("listeningState", fn({ status: "started" | "stopped" }))  -> { remove() }
 export const communityEngine = {
   checkPermissions: () => CommunityPlugin.checkPermissions(),
@@ -95,8 +95,8 @@ class NativeSpeechRecognition {
       // the plugin cannot report a recogniser error once partial results are on (for example "no match" or "network"), so watch whether it is still listening
       this._poll = setInterval(async () => {
         try {
-          const { isListening } = await Native.isListening();
-          if (!isListening && this._active && !this._ended) { this._ended = true; this._timer = setTimeout(() => this._finish("no-speech"), FINAL_WAIT_MS); }
+          const { listening } = await Native.isListening();
+          if (!listening && this._active && !this._ended) { this._ended = true; this._timer = setTimeout(() => this._finish("no-speech"), FINAL_WAIT_MS); }
         } catch { /* the timers above still end the round */ }
       }, 800);
       this.onstart?.();

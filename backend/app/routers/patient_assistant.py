@@ -3,7 +3,7 @@ The patient is found from the login. No patient id is accepted anywhere, and a c
 import time
 from collections import defaultdict, deque
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -12,7 +12,7 @@ from app.core.permissions import PATIENT, get_patient_profile, require_roles
 from app.database.connection import get_db
 from app.database.models import PatientAssistantConversation, User
 from app.schemas.patient_assistant import ChatIn
-from app.services import audit_service, patient_assistant as service
+from app.services import audit_service, gemini_voice, patient_assistant as service
 from app.services.assistant_text import LANGUAGES, normalise_lang, t
 from app.utils.validators import PathId
 
@@ -45,6 +45,7 @@ def info(lang: str = "en", user: User = Depends(patient_only), db: Session = Dep
     return {"languages": [{"code": k, "name": v} for k, v in LANGUAGES.items()], "disclaimer": t("disclaimer", lang),
             "ai_wording_available": service.llm_service.llm_is_configured(), "emergency_number": get_settings().emergency_number,
             "retention_days": get_settings().assistant_retention_days,
+            "gemini_voice_available": gemini_voice.gemini_voice_is_configured(),
             # this patient's own medicine names: the browser uses them to put a misheard word back to the name in the record (never sent anywhere else)
             "vocabulary": sorted(set(service.patient_vocabulary(db, get_patient_profile(db, user))))}
 
@@ -52,6 +53,33 @@ def info(lang: str = "en", user: User = Depends(patient_only), db: Session = Dep
 @router.get("/suggestions")
 def suggestions(lang: str = "en", user: User = Depends(patient_only), db: Session = Depends(get_db)):
     return {"suggestions": service.suggestions(db, get_patient_profile(db, user), lang)}
+
+
+@router.post("/voice/transcribe")
+async def transcribe_voice(
+    request: Request,
+    audio: UploadFile = File(...),
+    lang: str = "en",
+    user: User = Depends(patient_only),
+    db: Session = Depends(get_db),
+):
+    if not gemini_voice.gemini_voice_is_configured():
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Voice transcription is not configured.")
+    lang = normalise_lang(lang)
+    mime_type = (audio.content_type or "").lower()
+    if mime_type not in {"audio/webm", "audio/ogg", "audio/wav", "audio/x-wav", "audio/mp4", "audio/mpeg"}:
+        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Unsupported audio format.")
+    data = await audio.read(gemini_voice.MAX_AUDIO_BYTES + 1)
+    if len(data) > gemini_voice.MAX_AUDIO_BYTES:
+        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "The voice recording is too large.")
+    _rate_limit(user.id)
+    try:
+        text = await gemini_voice.transcribe_audio(data, mime_type, lang)
+    except (RuntimeError, ValueError) as exc:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
+    audit_service.log_action(db, user, "PATIENT_ASSISTANT_VOICE", "assistant_voice", None, request,
+                             details="provider=gemini")
+    return {"text": text}
 
 
 @router.post("/chat")

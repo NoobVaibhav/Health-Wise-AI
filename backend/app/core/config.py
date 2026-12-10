@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     llm_api_url: str = "https://api.anthropic.com/v1/messages"
     llm_model: str = "claude-haiku-4-5-20251001"
 
+    # Gemini speech-to-text used by the optional voice fallback.
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+
     # The starting password of every new account. The person logs in with it once and must then choose their own
     # (the server blocks everything else until they do). Change it here; it must have a letter and a number, 8+ characters.
     default_password: str = "Welcome@123"
@@ -74,6 +78,19 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_from: str = ""
     notify_test_adapter: bool = False            # tests only: pretend every channel delivers
+
+    # Notification centre and reminders. The delivery loop runs inside the server when switched on; every outside channel is log-only until a provider is set up.
+    notifications_worker: bool = False            # run the delivery loop in this server process (safe with several workers: rows are claimed one by one)
+    notifications_poll_seconds: int = 30
+    notifications_max_attempts: int = 4
+    notifications_retention_days: int = 90        # read or dismissed notifications and old dose records are deleted after this many days (to be confirmed)
+    notifications_daily_cap: int = 6              # outside messages per user per day that are not essential
+    vapid_public_key: str = ""                    # web push: leave empty to keep push log-only
+    vapid_private_key: str = ""
+    vapid_subject: str = "mailto:admin@hospital.example.com"
+    notifications_log_only: bool = True           # no real push, e-mail, SMS or WhatsApp is sent while this is on
+    public_base_url: str = "http://localhost:8000"   # used in the unsubscribe link of e-mails
+    health_nudges_enabled: bool = False           # gentle health notes; off until a clinician has reviewed backend/app/data/health_tips.json
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 

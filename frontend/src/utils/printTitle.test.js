@@ -31,4 +31,20 @@ describe("printAs", () => {
     expect(window.print).toHaveBeenCalled();
     expect(document.title).toBe("HealthWise AI");
   });
+  it("says so, instead of silently doing nothing, where there is no print dialog (the native app, or a browser without one)", () => {
+    const notices = [];
+    const on = (e) => notices.push(e.detail.message);
+    window.addEventListener("hw:notice", on);
+    window.print = vi.fn();
+    window.Capacitor = { isNativePlatform: () => true };
+    printAs("Rahul Patil", "Prescription");
+    expect(window.print).not.toHaveBeenCalled();
+    expect(document.title).toBe("HealthWise AI");
+    expect(notices.join(" ")).toMatch(/Printing is not available on this device/);
+    delete window.Capacitor;
+    window.print = undefined;
+    printAs("Rahul Patil", "Prescription");
+    expect(notices).toHaveLength(2);
+    window.removeEventListener("hw:notice", on);
+  });
 });

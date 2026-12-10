@@ -6,7 +6,7 @@ from app.core.permissions import DOCTOR, PATIENT, PHARMACY, get_doctor_profile, 
 from app.database.connection import get_db
 from app.database.models import User
 from app.schemas.prescription import PrescriptionCreate, PrescriptionOut
-from app.services import audit_service, prescription_service
+from app.services import audit_service, notification_hooks, prescription_service
 from app.services.serializers import prescription_out
 from app.utils.validators import PathId, QueryId, SearchText
 
@@ -20,6 +20,7 @@ def create_prescription(data: PrescriptionCreate, request: Request, user: User =
     doctor = get_doctor_profile(db, user)
     rx = prescription_service.create_prescription(db, doctor, data)
     audit_service.log_action(db, user, audit_service.PRESCRIPTION_CREATED, "prescription", rx.id, request)
+    notification_hooks.prescription_created(db, rx)           # the medicine schedule and the messages; a failure here never fails the prescription
     out = prescription_out(rx)
     names = [" ".join(i.medicine_name.lower().split()) for i in data.items]
     twice = sorted({n for n in names if names.count(n) > 1})
@@ -52,4 +53,5 @@ def cancel_prescription(prescription_id: PathId, request: Request, user: User = 
     rx = prescription_service.get_prescription_for_user(db, user, prescription_id)
     prescription_service.cancel_prescription(db, rx)
     audit_service.log_action(db, user, audit_service.PRESCRIPTION_CANCELLED, "prescription", rx.id, request)
+    notification_hooks.prescription_cancelled(db, rx)
     return prescription_out(rx)

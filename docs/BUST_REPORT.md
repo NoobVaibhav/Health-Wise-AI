@@ -2,6 +2,8 @@
 
 Date of the run: 28 Oct 2026. Scope: backend, frontend, voice assistant, deployment files, dependencies, all against **local copies**: the automated tests use a temporary database, the browser sweep used a copy of the dev database on port 8001, and the live `healthwise.db` and `uploads/` were backed up first (`C:\hw_backup`) and **never attacked**. Only synthetic data. **Nothing was fixed**: phase 1 finds and proves, the fixes wait for approval.
 
+**Implementation update:** after approval, Phase 1 addressed L-01, S-01 and S-02. P-01 is partially mitigated: report LLM calls now require active `AI_PROCESSING` consent, and common identifiers in report text and the software reading are redacted; this is not guaranteed de-identification. The LLM-layer email redaction regex was bounded, but R-01 remains open because other report-text cleaning and input-size paths still need fixes. These are working-tree changes; the remaining findings below are not claimed fixed.
+
 ## 1. Executive summary
 
 The access-control design held up well: **all 128 operations were called by all six roles and with no token and no role got in where it should not** (`docs/ENDPOINT_MATRIX.md`). Forged, tampered and expired tokens, role-claim edits, IDOR on every id-based endpoint, mass assignment, upload type and path tricks, static-file exposure, CORS and header injection all failed for the attacker.
@@ -33,19 +35,19 @@ A test marked `@bust("ID")` (backend) asserts the SECURE behaviour and is an exp
 | T-02 | High | "Cannot rule out X" is read as a negation: the finding is treated as absent | `test_ai_integrity.py::test_phrases_where_the_reading_is_wrong_or_dangerous` |
 | T-06 | High | Rows with interpretive tiers on one line use the first tier as the normal range | `test_ai_integrity.py::test_a_row_that_prints_interpretive_tiers...` |
 | T-03 | High | Serious findings not recognised, and "urgent" words are ignored unless a second word also matches | same file, `[T-03-*]` |
-| R-01 | High | Quadratic regex: one long line freezes the server for minutes | `test_uploads_static_config.py::test_one_long_line...` |
+| R-01 | High (partially mitigated) | Quadratic regex: one long line freezes the server for minutes; the LLM email regex is bounded, other report-text paths remain | `test_uploads_static_config.py::test_one_long_line...` |
 | B-01 | High | Race in dispensing: 8 parallel calls gave out up to 5x the prescribed quantity | `test_business_logic.py::test_two_pharmacists...` |
-| P-01 | High (when an AI key is set) | Names, address and phone numbers are sent to the AI service | `test_ai_integrity.py::test_personal_details...` |
+| P-01 | High (partially mitigated) | Report AI calls require active consent and common identifiers are redacted; arbitrary identifiers may still survive | `test_ai_integrity.py::test_personal_details...` |
 | D-02 | High | Pillow 12.3.0 (39 known vulnerabilities) and pypdf 6.19.0 (11) parse uploaded files | `test_ops_findings.py::test_the_installed_pillow...` |
 | O-01 | High (deployment) | The secret in `docker-compose.yml` passes the weak-secret check | `test_ops_findings.py::test_the_secret_written_in_docker_compose...` |
-| S-02 | Medium | The AI model can turn a rule-flagged finding into "looks normal" | `test_ai_integrity.py::test_the_ai_model_cannot_turn...` |
+| S-02 | Medium (fixed in Phase 1) | Model output can no longer replace the rule-based narrative findings or concern labels | `test_ai_integrity.py::test_the_ai_model_cannot_turn...` |
 | U-01 | Medium | An image that expands to 900 megapixels gives HTTP 500 | `test_uploads_static_config.py::test_an_image_that_expands...` |
 | U-02 | Medium | A PDF with a huge page is rendered at full size for OCR | `...::test_a_pdf_with_an_enormous_page...` |
 | D-01 | Medium | No request-size limit: a 30 MB JSON login body is read and parsed | `...::test_a_huge_request_body...` |
 | J-01 | Medium | 1,000-level nested JSON to the login (no token needed) gives HTTP 500 | `...::test_deeply_nested_json...` |
 | R-02 | Medium | No cap on analysed text: a legal 10 MB text file costs minutes of CPU | `...::test_a_big_text_file...` |
-| L-01 | Medium | A non-text `summary` in the AI reply crashes the upload (HTTP 500) | `test_ai_integrity.py::test_the_app_works_when_the_ai_model_fails...` |
-| S-01 | Medium | AI wording shown to the patient only passes the weaker doctor filter | `test_ai_integrity.py::test_wording_from_the_ai...` |
+| L-01 | Medium (fixed in Phase 1) | Non-text or malformed narrative output no longer replaces deterministic summaries/findings | `test_ai_integrity.py::test_the_app_works_when_the_ai_model_fails...` |
+| S-01 | Medium (fixed in Phase 1) | Model-created findings are not exposed to patients; deterministic findings remain authoritative | `test_ai_integrity.py::test_wording_from_the_ai...` |
 | A-04 | Medium | Two simultaneous first-admin registrations both succeed | `test_auth_attacks.py::test_two_people_registering...` |
 | A-01 | Medium | Anyone can lock any known user out (lockout per email) | `test_auth_attacks.py::test_the_lockout_cannot_be_used...` |
 | B-02 | Medium | A reviewed report is silently re-reviewed with another decision, no history | `test_business_logic.py::test_a_report_that_was_reviewed...` |
@@ -89,9 +91,11 @@ A test marked `@bust("ID")` (backend) asserts the SECURE behaviour and is an exp
 
 ### Medium (short form: expected / actual / fix)
 
-* **S-02**: `enhance_insights` replaces the rule-based `key_findings`, including `concern`. With a model reply (or text hidden in the report) marking "Right lower zone consolidation..." as `normal`, the output shows `normal`. The README says the AI never decides. Fix: keep the rule-based `concern`; let the model change wording only.
-* **S-01**: `key_findings` are in the patient's view but are checked with `is_safe_for_doctor`. "This is a clear diagnosis of lung cancer and a medical emergency." passes. Fix: use `is_safe` for anything the patient can see.
-* **L-01**: reply `{"summary": 5}` or `"explanations": "x"` makes `safety_filter.is_safe` raise `TypeError`; the upload answers 500. Fix: type-check the model's reply and wrap the whole enhancement in a try/except that falls back to the rules.
+* **S-02 (fixed in Phase 1)**: model-produced summaries and findings are discarded; deterministic summary, findings and concern labels are preserved.
+* **S-01 (fixed in Phase 1)**: model-created findings are not used in patient-facing output.
+* **L-01 (fixed in Phase 1)**: narrative AI output cannot replace the deterministic summary/findings; malformed structures fall back to the rules.
+* **P-01 (partially mitigated in Phase 1)**: report text is sent to the configured LLM only when the patient has active `AI_PROCESSING` consent. Common names, contact details, addresses and government identifiers are redacted from both report text and software-generated reading. Pattern-based redaction is not full de-identification; deployment must not treat it as a guarantee.
+* **R-01 (partially mitigated in Phase 1)**: the LLM-layer email regex now bounds its quantifiers. Other text-cleaning regexes and total analysis limits remain open and must be fixed separately.
 * **U-01**: a 100 KB PNG of 30000x30000 pixels: `Image.DecompressionBombError` is not caught (`load_image` catches `UnidentifiedImageError`, `OSError`) so the upload is HTTP 500. Fix: catch it, and set `Image.MAX_IMAGE_PIXELS` to a sane limit (for example 50 megapixels).
 * **U-02**: `render_pdf_pages` renders each page at scale 2.5 with no size check: a 4,000 pt page asks pdfium for 100 megapixels (400 MB); the PDF maximum, 14,400 pt, is about 1.3 gigapixels. Fix: read `page.get_size()` first and refuse or lower the scale above about 30 megapixels.
 * **D-01**: a 30 MB JSON body to `/api/auth/login` is read and parsed (answer 401). No limit in uvicorn or the app. Fix: reject by `Content-Length` and while streaming in a small middleware (for example 1 MB for JSON, 11 MB for uploads), and set the limit at the reverse proxy.

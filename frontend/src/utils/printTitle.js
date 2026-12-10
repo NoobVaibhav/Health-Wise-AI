@@ -1,3 +1,5 @@
+import { canPrint, notice } from "./fileActions";
+
 // "Save as PDF" in the browser names the file after the page title, which is always "HealthWise AI".
 // printAs() gives the page a proper title for the print window, for example "Rahul_Patil_Medical_History", and puts the old title back afterwards.
 
@@ -9,6 +11,7 @@ export const fileSafe = (text) => String(text ?? "").replace(/[^\p{L}\p{M}\p{N}]
 export const fileName = (...parts) => parts.map(fileSafe).filter(Boolean).join("_");
 
 export function printAs(...parts) {
+  if (!canPrint()) { notice("Printing is not available on this device. Use Share or Download to keep a copy, or open this page in a browser to print it."); return; }          // a WebView or an app without a print dialog
   const title = fileName(...parts);
   if (!title) { window.print(); return; }
   const before = document.title;

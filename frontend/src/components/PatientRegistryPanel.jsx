@@ -10,7 +10,7 @@ import { ErrorBox, Loading } from "./Feedback";
 import { Button, Field, Input, Modal, Select, fmtUtc } from "./ui";
 import { useToast } from "./Toast";
 
-const KINDS = [["TREATMENT", "Treatment"], ["DATA_SHARING", "Sharing records with other doctors"], ["ABHA", "ABHA (health ID) link"], ["PHOTO", "Photo"], ["RESEARCH", "Research use"]];
+const KINDS = [["TREATMENT", "Treatment"], ["DATA_SHARING", "Sharing records with other doctors"], ["ABHA", "ABHA (health ID) link"], ["PHOTO", "Photo"], ["RESEARCH", "Research use"], ["AI_PROCESSING", "AI processing of report text"]];
 
 function Block({ title, children }) { return <section className="rounded-2xl border border-slate-200 p-4"><h3 className="mb-2 font-bold text-slate-900">{title}</h3>{children}</section>; }
 
@@ -51,6 +51,7 @@ export default function PatientRegistryPanel({ patient, onClose, onChanged }) {
               <Field label="Given by (if not the patient)"><Input maxLength={150} value={givenBy} onChange={(e) => setGivenBy(e.target.value)} /></Field>
               <Button type="button" onClick={() => done(() => addConsent(patient.id, { kind, given_by: givenBy || null }).then(() => setGivenBy("")), "Consent recorded")}>Record consent</Button>
             </div>
+            {kind === "AI_PROCESSING" && <p className="mt-2 text-xs text-slate-600">Record this only after the patient agrees that report text, after common identifiers are removed, may be sent to the configured AI provider for optional explanations. Withdrawing this consent stops future AI processing.</p>}
           </Block>
 
           <Block title="ABHA number">

@@ -15,7 +15,7 @@ from app.core.config import get_settings
 from app.core.permissions import DOCTOR, EMPLOYEE, LAB, PATIENT, forbidden, get_accessible_patient, get_patient_profile, require_roles
 from app.database.connection import get_db
 from app.database.models import DiagnosticTest, LabTestOrder, Prescription, User
-from app.services import audit_service, diagnostic_service, lab_service, report_service
+from app.services import audit_service, diagnostic_service, lab_service, notification_hooks, registry_service, report_service
 from app.services.report_parser import names_match
 from app.services.report_processor import process_report
 from app.services.serializers import tests_of
@@ -104,7 +104,8 @@ def upload_result(order_id: PathId, request: Request, file: UploadFile = File(..
     filename = Path(file.filename or "result").name
     content = file.file.read(settings.max_file_size + 1)
     validate_size(content, settings.max_file_size)
-    processed = process_report(filename, content)                       # a clear error if the file cannot be read
+    allow_llm = registry_service.active_consent(db, order.patient.id, "AI_PROCESSING") is not None
+    processed = process_report(filename, content, allow_llm=allow_llm)  # a clear error if the file cannot be read
     if processed.patient_name and not names_match(processed.patient_name, order.patient.user.full_name) and not confirm_mismatch:
         raise HTTPException(status.HTTP_409_CONFLICT, detail={"code": "NAME_MISMATCH", "message": f'The name on this result ("{processed.patient_name}") is not the patient\'s ("{order.patient.user.full_name}"). '
                                                                                                     "Please check that it belongs to this patient."})
@@ -182,6 +183,8 @@ def enter_results(order_id: PathId, data: ResultsIn, request: Request, user: Use
     order = lab_service.get_order(db, order_id)
     diagnostic_service.save_results(db, order, user, [i.model_dump() for i in data.results], data.submit)
     audit_service.log_action(db, user, "LAB_RESULT_ENTERED", "lab_test", order.id, request, "sent for approval" + (" (critical value)" if order.has_critical else "") if data.submit else "draft saved")
+    if data.submit:
+        notification_hooks.lab_awaiting_approval(db, order)
     return diagnostic_service.lab_detail(db, order, "LAB")
 
 
@@ -192,6 +195,7 @@ def approve(order_id: PathId, data: NoteIn, request: Request, user: User = Depen
     order = lab_service.get_order(db, order_id)
     diagnostic_service.approve_result(db, order, user, data.note)
     audit_service.log_action(db, user, "LAB_RESULT_APPROVED", "lab_test", order.id, request, order.test_name)
+    notification_hooks.lab_result_approved(db, order)
     return diagnostic_service.lab_detail(db, order, "LAB")
 
 
@@ -212,4 +216,5 @@ def doctor_seen(order_id: PathId, request: Request, user: User = Depends(require
     get_accessible_patient(db, user, order.patient_id, clinical=True)
     diagnostic_service.mark_seen(db, order, "LAB")
     audit_service.log_action(db, user, "LAB_RESULT_SEEN", "lab_test", order.id, request, order.test_name)
+    notification_hooks.lab_result_released(db, order)
     return diagnostic_service.lab_detail(db, order, "DOCTOR")

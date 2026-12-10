@@ -85,7 +85,7 @@ def lab_items(analyzed: list[AnalyzedParameter]) -> list[insight_service.LabItem
     return items
 
 
-def process_report(filename: str, content: bytes) -> ProcessedReport:
+def process_report(filename: str, content: bytes, *, allow_llm: bool = False) -> ProcessedReport:
     raw_text, method = extract_text(filename, content)
 
     cleaned = clean_text(raw_text, is_csv=get_extension(filename) == "csv")
@@ -119,7 +119,7 @@ def process_report(filename: str, content: bytes) -> ProcessedReport:
             if note:
                 a.explanation["table_note"] = note                          # shown beside the result; the status itself is never changed by it
         summary = build_summary(analyzed, coverage)
-        summary = llm_service.enhance_explanations(analyzed, summary)  # no-op when no LLM key
+        summary = llm_service.enhance_explanations(analyzed, summary, allow_llm=allow_llm)
         report_type = "LAB"
         insights = insight_service.build_lab_insights(lab_items(analyzed), coverage)
         insights.update({"coverage": coverage, "other_results": other_results, "interpretation_notes": notes})
@@ -136,7 +136,7 @@ def process_report(filename: str, content: bytes) -> ProcessedReport:
         insights = insight_service.build_narrative_insights(cleaned, report_type)
         summary = insights["summary"]
 
-    insights = llm_service.enhance_insights(cleaned, report_type, insights)   # no-op when no LLM key
+    insights = llm_service.enhance_insights(cleaned, report_type, insights, allow_llm=allow_llm)
     if report_type != "LAB":
         summary = insights["summary"]
 

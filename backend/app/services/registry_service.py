@@ -11,7 +11,7 @@ from app.database.models import Branch, Patient, PatientConsent, PatientMerge, U
 from app.services import hospital_service
 from app.utils.validators import normalise_phone
 
-CONSENT_KINDS = ("TREATMENT", "DATA_SHARING", "ABHA", "PHOTO", "RESEARCH")
+CONSENT_KINDS = ("TREATMENT", "DATA_SHARING", "ABHA", "PHOTO", "RESEARCH", "AI_PROCESSING")
 
 
 def now() -> datetime:

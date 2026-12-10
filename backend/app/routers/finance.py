@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.permissions import PATIENT, forbidden, get_current_user, get_patient_profile, require_roles
 from app.database.connection import get_db
 from app.database.models import BillingPackage, Deposit, Invoice, Patient, Payment, Refund, User
-from app.services import audit_service, finance_service as fin
+from app.services import audit_service, finance_service as fin, notification_hooks
 from app.services.access_service import permissions_of, require_permission
 from app.utils.validators import PathId, QueryId, SearchText, one_of, opt_text, text
 from app.utils.clock import hospital_today
@@ -195,6 +195,7 @@ def approve_discount(invoice_id: PathId, request: Request, user: User = Depends(
 def finalise(invoice_id: PathId, request: Request, user: User = Depends(create), db: Session = Depends(get_db)):
     inv = fin.finalise(db, _invoice(db, invoice_id), user)
     audit_service.log_action(db, user, "INVOICE_FINALISED", "invoice", inv.id, request, inv.number)
+    notification_hooks.invoice_finalised(db, inv)
     return fin.invoice_out(db, inv)
 
 
@@ -215,6 +216,7 @@ def pay(invoice_id: PathId, data: PayIn, request: Request, user: User = Depends(
     inv = _invoice(db, invoice_id)
     p = fin.pay(db, inv, user, data.amount, data.method, data.reference, data.deposit_id)
     audit_service.log_action(db, user, "PAYMENT_RECEIVED", "invoice", inv.id, request, f"{p.receipt_number} {p.amount:.2f} {p.method}")
+    notification_hooks.payment_received(db, inv, p)
     return {"payment_id": p.id, "receipt_number": p.receipt_number, "invoice": fin.invoice_out(db, inv)}
 
 

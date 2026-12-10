@@ -24,7 +24,7 @@ from app.database.models import (
     Appointment, DoctorNote, DoctorRecommendation, HealthReport, Patient, PatientAssistantConversation,
     PatientAssistantEvidence, PatientAssistantMessage, Prescription, PrescriptionItem, utcnow,
 )
-from app.services import assistant_hospital, assistant_safety, assistant_speech, assistant_talk, assistant_voice, llm_service, medication_history, report_trends
+from app.services import assistant_hospital, assistant_knowledge, assistant_safety, assistant_speech, assistant_talk, assistant_voice, llm_service, medication_history, report_trends
 from app.services.assistant_text import GLOSSARY, LANGUAGES, fdate, has_devanagari, normalise_lang, t
 from app.services.clinical_timeline import source
 from app.services.health_history_service import load_history
@@ -541,8 +541,32 @@ def compose(db: Session, patient: Patient, message: str, lang: str, topic: dict)
     if talk:
         return {**answer_briefing(db, patient, lang), "intent": "BRIEFING"}
     text = _fuzzy_words(assistant_speech.repair(heard, patient_vocabulary(db, patient)))     # split-up or misspelled medicine and test names are put back to the record's names
+    knowledge = assistant_knowledge.retrieve(text, lang)
     series, waiting = reviewed_series(db, patient)
     intent, tests, mode = detect_intent(text, series, topic)
+    if knowledge and knowledge.intent in ("APP_GUIDANCE", "SAFETY_EDUCATION"):
+        is_clear_app_question = intent in ("HELP", "TERM_UNKNOWN") or (
+            knowledge.score >= 0.82 and intent == "REPORT"
+        )
+        if is_clear_app_question:
+            return {
+                "text": knowledge.answer,
+                "sources": [],
+                "topic": {"intent": knowledge.intent, "knowledge_id": knowledge.id},
+                "intent": knowledge.intent,
+            }
+    if knowledge and knowledge.requires_user_data and assistant_knowledge.is_dynamic_intent(knowledge.intent):
+        if intent in ("HELP", "TERM_UNKNOWN") and knowledge.intent == "TEST":
+            tests = find_tests(text, series)
+            if tests:
+                intent = "TEST"
+                mode = mode or ("BACK" if _has(text, BACK) else "COMPARE" if _has(text, KEYWORDS["COMPARE"]) else "EXPLAIN")
+        elif intent in ("HELP", "TERM_UNKNOWN"):
+            intent, tests, mode = knowledge.intent, [], ""
+    elif knowledge and knowledge.intent == "TERM":
+        glossary_answer = answer_term(text, lang)
+        if glossary_answer:
+            return {**glossary_answer, "intent": "TERM"}
     if intent == "TEST":
         out = answer_tests(db, patient, series, waiting, tests, mode, lang)
     elif intent == "REPORT":
@@ -657,7 +681,7 @@ def chat(db: Session, patient: Patient, message: str, language: str | None, conv
         if guard in ("MED_CHANGE", "DIAGNOSIS", "REACTION"):
             extra = out["text"] if out["intent"] in ("MEDICINES", "LAST_CHECKUP", "REPORT", "TEST", "ABNORMAL") else ""
             out["text"] = guard_text(guard, lang) + (("\n\n" + extra) if extra else "")
-        elif ai_available(ai_consent) and out["intent"] not in ("HELP", "TERM_UNKNOWN", "GREETING", "THANKS", "BYE", "WHO", "TIME", "NAVIGATE", "BRIEFING"):
+        elif ai_available(ai_consent) and out["intent"] not in ("HELP", "TERM_UNKNOWN", "GREETING", "THANKS", "BYE", "WHO", "TIME", "NAVIGATE", "BRIEFING", "APP_GUIDANCE", "SAFETY_EDUCATION"):
             better = ai_reword(out["text"], lang)
             if better:
                 out["text"], ai_used = better, True

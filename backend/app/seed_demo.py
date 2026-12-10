@@ -102,6 +102,34 @@ def seed_demo_phones(db) -> None:
     db.commit()
 
 
+def seed_notifications(db) -> None:
+    """A few demo notifications and a confirmed medicine schedule for the demo patient, so the bell and the "My medicines" screen are not empty. Safe to run twice (every message has a dedupe key)."""
+    from app.database.models import Doctor, Patient, Prescription, PrescriptionItem
+    from app.database.notification_models import MedicineSchedule
+    from app.services import medicine_schedule_service as meds
+    from app.services import notification_service as ns
+    patient = db.scalar(select(Patient).join(User, Patient.user_id == User.id).where(User.email == "rahul.patil@healthwise.demo.com"))
+    doctor = db.scalar(select(Doctor).join(User, Doctor.user_id == User.id).where(User.email == "anjali.sharma@healthwise.demo.com"))
+    if patient is None or doctor is None:
+        return
+    if db.scalar(select(MedicineSchedule.id).where(MedicineSchedule.patient_id == patient.id)) is None:
+        from app.utils import clock
+        rx = Prescription(patient_id=patient.id, doctor_id=doctor.id, prescription_date=clock.hospital_today(), clinical_indication="Demo prescription for the medicine reminders", status="ACTIVE")
+        rx.items = [PrescriptionItem(medicine_name="Medicine A", dosage="500 mg", frequency="1-0-1", duration="7 days", quantity=14, instructions="After food"),
+                    PrescriptionItem(medicine_name="Medicine B", dosage="10 mg", frequency="Once daily at bedtime", duration="7 days", quantity=7)]
+        db.add(rx)
+        db.flush()
+        for schedule in meds.create_schedules(db, rx):
+            meds.confirm(db, schedule, None)
+        db.commit()
+    uid = patient.user_id
+    ns.notify(db, uid, "PRESCRIPTION_NEW", params={"doctor": "Anjali Sharma"}, link="/patient/medicines", dedupe_key="demo:rx-new", commit=False)
+    ns.notify(db, uid, "REPORT_READY", link="/patient/reports", dedupe_key="demo:report-ready", commit=False)
+    ns.notify(db, uid, "BILL_GENERATED", params={"number": "DEMO-0001"}, link="/patient/bills", dedupe_key="demo:bill", commit=False)
+    db.commit()
+    print("  demo notifications and a medicine schedule for the demo patient")
+
+
 def main() -> None:
     from app.seed_doctors import assert_demo_seed_allowed
     assert_demo_seed_allowed()                    # demo accounts share a published password: local (SQLite) databases only
@@ -186,6 +214,7 @@ def main() -> None:
 
         from app.seed_doctors import run as seed_more_doctors
         print("  more doctors:", seed_more_doctors(db, DEMO_PASSWORD))
+        seed_notifications(db)
 
     print("Demo accounts ready (password for all: %s)" % DEMO_PASSWORD)
     for role, email in (("Admin", "admin@healthwise.demo.com"), ("Doctor", "anjali.sharma@healthwise.demo.com"),

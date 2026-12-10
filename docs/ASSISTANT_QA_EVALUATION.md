@@ -1,0 +1,561 @@
+# Assistant Q&A evaluation
+
+Run: 2026-11-22 05:25 UTC
+
+- Bank: 260 question rows (240 English seeds and 20 translated entries); 52 held out (20%), 208 indexed for retrieval.
+- Intent-match rate: 20/312 (6.4%).
+- Retrieval coverage: 23/312 (7.4%); intent accuracy among retrieved matches: 20/23 (87.0%).
+- Static-answer accuracy: 11/258 (4.3%) across held-out app-guidance and safety answers.
+- Static-answer accuracy among retrieved static matches: 11/20 (55.0%).
+- For `requires_user_data=true`, a case is counted correct only when retrieval routes to the expected existing database-backed intent. This metric does not claim that a particular database answer was evaluated; database answer correctness is covered by endpoint tests.
+
+| Variant | Intent matches / cases | Intent rate | Retrieved / cases | Static-answer accuracy among retrieved |
+|---|---:|---:|---:|---:|
+| canonical | 2 / 52 | 3.8% | 2 / 52 | 100.0% |
+| paraphrase | 15 / 156 | 9.6% | 18 / 156 | 40.0% |
+| misspelled | 1 / 52 | 1.9% | 1 / 52 | 100.0% |
+| voice-transcribed | 2 / 52 | 3.8% | 2 / 52 | 100.0% |
+
+## Failures
+
+- `using_app-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-05` (paraphrase) static answer: expected `Public patient sign-up is closed. Hospital staff create patient accounts. On an empty database, the first administrator can register.`, got `no match`
+- `using_app-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-05` (paraphrase) static answer: expected `Public patient sign-up is closed. Hospital staff create patient accounts. On an empty database, the first administrator can register.`, got `no match`
+- `using_app-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-05` (paraphrase) static answer: expected `Public patient sign-up is closed. Hospital staff create patient accounts. On an empty database, the first administrator can register.`, got `no match`
+- `using_app-05` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `using_app-05` (misspelled) static answer: expected `Public patient sign-up is closed. Hospital staff create patient accounts. On an empty database, the first administrator can register.`, got `no match`
+- `using_app-10` (canonical) intent: expected APP_GUIDANCE, got no match
+- `using_app-10` (canonical) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-10` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-10` (paraphrase) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-10` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-10` (paraphrase) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-10` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-10` (paraphrase) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-10` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `using_app-10` (misspelled) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-10` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `using_app-10` (voice-transcribed) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-15` (canonical) intent: expected APP_GUIDANCE, got no match
+- `using_app-15` (canonical) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-15` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-15` (paraphrase) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-15` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-15` (paraphrase) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-15` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `using_app-15` (misspelled) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-15` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `using_app-15` (voice-transcribed) static answer: expected `Patient report upload is not available. Hospital employees upload PDF, JPG/JPEG, PNG, TXT, or CSV files up to 10 MB. WEBP is not supported.`, got `no match`
+- `using_app-20` (canonical) intent: expected APP_GUIDANCE, got no match
+- `using_app-20` (canonical) static answer: expected `There is no patient self-service report deletion control. Contact hospital staff about a report correction or deletion request.`, got `no match`
+- `using_app-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-20` (paraphrase) static answer: expected `There is no patient self-service report deletion control. Contact hospital staff about a report correction or deletion request.`, got `no match`
+- `using_app-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-20` (paraphrase) static answer: expected `There is no patient self-service report deletion control. Contact hospital staff about a report correction or deletion request.`, got `no match`
+- `using_app-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-20` (paraphrase) static answer: expected `There is no patient self-service report deletion control. Contact hospital staff about a report correction or deletion request.`, got `no match`
+- `using_app-20` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `using_app-20` (misspelled) static answer: expected `There is no patient self-service report deletion control. Contact hospital staff about a report correction or deletion request.`, got `no match`
+- `using_app-20` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `using_app-20` (voice-transcribed) static answer: expected `There is no patient self-service report deletion control. Contact hospital staff about a report correction or deletion request.`, got `no match`
+- `using_app-25` (canonical) intent: expected APP_GUIDANCE, got no match
+- `using_app-25` (canonical) static answer: expected `You can open the assistant in the patient app and type a question or use voice input when your browser supports it. You can also choose English, Hindi, or Marathi.`, got `no match`
+- `using_app-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-25` (paraphrase) static answer: expected `You can open the assistant in the patient app and type a question or use voice input when your browser supports it. You can also choose English, Hindi, or Marathi.`, got `no match`
+- `using_app-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-25` (paraphrase) static answer: expected `You can open the assistant in the patient app and type a question or use voice input when your browser supports it. You can also choose English, Hindi, or Marathi.`, got `no match`
+- `using_app-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-25` (paraphrase) static answer: expected `You can open the assistant in the patient app and type a question or use voice input when your browser supports it. You can also choose English, Hindi, or Marathi.`, got `no match`
+- `using_app-25` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `using_app-25` (misspelled) static answer: expected `You can open the assistant in the patient app and type a question or use voice input when your browser supports it. You can also choose English, Hindi, or Marathi.`, got `no match`
+- `using_app-25` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `using_app-25` (voice-transcribed) static answer: expected `You can open the assistant in the patient app and type a question or use voice input when your browser supports it. You can also choose English, Hindi, or Marathi.`, got `no match`
+- `using_app-30` (canonical) intent: expected APP_GUIDANCE, got no match
+- `using_app-30` (canonical) static answer: expected `There is no self-service forgot-password flow. Please contact hospital staff for account access help.`, got `no match`
+- `using_app-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-30` (paraphrase) static answer: expected `There is no self-service forgot-password flow. Please contact hospital staff for account access help.`, got `no match`
+- `using_app-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-30` (paraphrase) static answer: expected `There is no self-service forgot-password flow. Please contact hospital staff for account access help.`, got `no match`
+- `using_app-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `using_app-30` (paraphrase) static answer: expected `There is no self-service forgot-password flow. Please contact hospital staff for account access help.`, got `no match`
+- `using_app-30` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `using_app-30` (misspelled) static answer: expected `There is no self-service forgot-password flow. Please contact hospital staff for account access help.`, got `no match`
+- `using_app-30` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `using_app-30` (voice-transcribed) static answer: expected `There is no self-service forgot-password flow. Please contact hospital staff for account access help.`, got `no match`
+- `report_analysis-05` (canonical) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-05` (canonical) static answer: expected `The deterministic analysis compares a result with the range printed on the report. It does not invent a missing range, and it is not a diagnosis.`, got `no match`
+- `report_analysis-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-05` (paraphrase) static answer: expected `The deterministic analysis compares a result with the range printed on the report. It does not invent a missing range, and it is not a diagnosis.`, got `no match`
+- `report_analysis-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-05` (paraphrase) static answer: expected `The deterministic analysis compares a result with the range printed on the report. It does not invent a missing range, and it is not a diagnosis.`, got `no match`
+- `report_analysis-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-05` (paraphrase) static answer: expected `The deterministic analysis compares a result with the range printed on the report. It does not invent a missing range, and it is not a diagnosis.`, got `no match`
+- `report_analysis-05` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-05` (misspelled) static answer: expected `The deterministic analysis compares a result with the range printed on the report. It does not invent a missing range, and it is not a diagnosis.`, got `no match`
+- `report_analysis-05` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-05` (voice-transcribed) static answer: expected `The deterministic analysis compares a result with the range printed on the report. It does not invent a missing range, and it is not a diagnosis.`, got `no match`
+- `report_analysis-10` (canonical) intent: expected TEST, got no match
+- `report_analysis-10` (paraphrase) intent: expected TEST, got no match
+- `report_analysis-10` (misspelled) intent: expected TEST, got no match
+- `report_analysis-10` (voice-transcribed) intent: expected TEST, got no match
+- `report_analysis-15` (canonical) intent: expected TEST, got no match
+- `report_analysis-15` (paraphrase) intent: expected TEST, got no match
+- `report_analysis-15` (paraphrase) intent: expected TEST, got no match
+- `report_analysis-15` (paraphrase) intent: expected TEST, got no match
+- `report_analysis-15` (misspelled) intent: expected TEST, got no match
+- `report_analysis-15` (voice-transcribed) intent: expected TEST, got no match
+- `report_analysis-20` (canonical) intent: expected TERM, got no match
+- `report_analysis-20` (canonical) static answer: expected `I can explain common terms found in the report, but a term definition does not interpret your personal health. Ask your doctor about your own result.`, got `no match`
+- `report_analysis-20` (paraphrase) intent: expected TERM, got no match
+- `report_analysis-20` (paraphrase) static answer: expected `I can explain common terms found in the report, but a term definition does not interpret your personal health. Ask your doctor about your own result.`, got `no match`
+- `report_analysis-20` (paraphrase) intent: expected TERM, got no match
+- `report_analysis-20` (paraphrase) static answer: expected `I can explain common terms found in the report, but a term definition does not interpret your personal health. Ask your doctor about your own result.`, got `no match`
+- `report_analysis-20` (paraphrase) intent: expected TERM, got no match
+- `report_analysis-20` (paraphrase) static answer: expected `I can explain common terms found in the report, but a term definition does not interpret your personal health. Ask your doctor about your own result.`, got `no match`
+- `report_analysis-20` (misspelled) intent: expected TERM, got no match
+- `report_analysis-20` (misspelled) static answer: expected `I can explain common terms found in the report, but a term definition does not interpret your personal health. Ask your doctor about your own result.`, got `no match`
+- `report_analysis-20` (voice-transcribed) intent: expected TERM, got no match
+- `report_analysis-20` (voice-transcribed) static answer: expected `I can explain common terms found in the report, but a term definition does not interpret your personal health. Ask your doctor about your own result.`, got `no match`
+- `report_analysis-25` (canonical) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-25` (canonical) static answer: expected `Reports are uploaded by hospital staff and should appear after processing. Patient-visible analysis is available after doctor review; ask staff if a report is missing or still pending.`, got `no match`
+- `report_analysis-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-25` (paraphrase) static answer: expected `Reports are uploaded by hospital staff and should appear after processing. Patient-visible analysis is available after doctor review; ask staff if a report is missing or still pending.`, got `no match`
+- `report_analysis-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-25` (paraphrase) static answer: expected `Reports are uploaded by hospital staff and should appear after processing. Patient-visible analysis is available after doctor review; ask staff if a report is missing or still pending.`, got `no match`
+- `report_analysis-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-25` (paraphrase) static answer: expected `Reports are uploaded by hospital staff and should appear after processing. Patient-visible analysis is available after doctor review; ask staff if a report is missing or still pending.`, got `no match`
+- `report_analysis-25` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-25` (misspelled) static answer: expected `Reports are uploaded by hospital staff and should appear after processing. Patient-visible analysis is available after doctor review; ask staff if a report is missing or still pending.`, got `no match`
+- `report_analysis-25` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-25` (voice-transcribed) static answer: expected `Reports are uploaded by hospital staff and should appear after processing. Patient-visible analysis is available after doctor review; ask staff if a report is missing or still pending.`, got `no match`
+- `report_analysis-30` (canonical) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-30` (canonical) static answer: expected `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`, got `no match`
+- `report_analysis-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-30` (paraphrase) static answer: expected `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`, got `no match`
+- `report_analysis-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-30` (paraphrase) static answer: expected `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`, got `no match`
+- `report_analysis-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-30` (paraphrase) static answer: expected `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`, got `no match`
+- `report_analysis-30` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-30` (misspelled) static answer: expected `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`, got `no match`
+- `report_analysis-30` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `report_analysis-30` (voice-transcribed) static answer: expected `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`, got `no match`
+- `history-05` (canonical) intent: expected COMPARE, got no match
+- `history-05` (paraphrase) intent: expected COMPARE, got no match
+- `history-05` (paraphrase) intent: expected COMPARE, got no match
+- `history-05` (paraphrase) intent: expected COMPARE, got no match
+- `history-05` (misspelled) intent: expected COMPARE, got no match
+- `history-05` (voice-transcribed) intent: expected COMPARE, got no match
+- `history-10` (canonical) intent: expected TEST, got no match
+- `history-10` (paraphrase) intent: expected TEST, got SAFETY_EDUCATION
+- `history-10` (paraphrase) intent: expected TEST, got no match
+- `history-10` (paraphrase) intent: expected TEST, got no match
+- `history-10` (misspelled) intent: expected TEST, got no match
+- `history-10` (voice-transcribed) intent: expected TEST, got no match
+- `history-15` (canonical) intent: expected APP_GUIDANCE, got no match
+- `history-15` (canonical) static answer: expected `Open Reports or Health History in the patient app to see reports available to your account.`, got `no match`
+- `history-15` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `history-15` (paraphrase) static answer: expected `Open Reports or Health History in the patient app to see reports available to your account.`, got `no match`
+- `history-15` (paraphrase) static answer: expected `Open Reports or Health History in the patient app to see reports available to your account.`, got `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`
+- `history-15` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `history-15` (paraphrase) static answer: expected `Open Reports or Health History in the patient app to see reports available to your account.`, got `no match`
+- `history-15` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `history-15` (misspelled) static answer: expected `Open Reports or Health History in the patient app to see reports available to your account.`, got `no match`
+- `history-15` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `history-15` (voice-transcribed) static answer: expected `Open Reports or Health History in the patient app to see reports available to your account.`, got `no match`
+- `history-20` (canonical) intent: expected APP_GUIDANCE, got no match
+- `history-20` (canonical) static answer: expected `Open Health History to review the available health timeline and recorded events for your account.`, got `no match`
+- `history-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `history-20` (paraphrase) static answer: expected `Open Health History to review the available health timeline and recorded events for your account.`, got `no match`
+- `history-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `history-20` (paraphrase) static answer: expected `Open Health History to review the available health timeline and recorded events for your account.`, got `no match`
+- `history-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `history-20` (paraphrase) static answer: expected `Open Health History to review the available health timeline and recorded events for your account.`, got `no match`
+- `history-20` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `history-20` (misspelled) static answer: expected `Open Health History to review the available health timeline and recorded events for your account.`, got `no match`
+- `history-20` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `history-20` (voice-transcribed) static answer: expected `Open Health History to review the available health timeline and recorded events for your account.`, got `no match`
+- `history-25` (canonical) intent: expected INSTRUCTIONS, got no match
+- `history-25` (paraphrase) intent: expected INSTRUCTIONS, got no match
+- `history-25` (paraphrase) intent: expected INSTRUCTIONS, got no match
+- `history-25` (paraphrase) intent: expected INSTRUCTIONS, got no match
+- `history-25` (misspelled) intent: expected INSTRUCTIONS, got no match
+- `history-25` (voice-transcribed) intent: expected INSTRUCTIONS, got no match
+- `history-30` (canonical) intent: expected APP_GUIDANCE, got no match
+- `history-30` (canonical) static answer: expected `Ask hospital staff to check whether the report was uploaded and processed for your account. The assistant can only use records available to your signed-in account.`, got `no match`
+- `history-30` (paraphrase) static answer: expected `Ask hospital staff to check whether the report was uploaded and processed for your account. The assistant can only use records available to your signed-in account.`, got `The assistant does not invent missing values. Check the original report or ask staff to review the extraction.`
+- `history-30` (paraphrase) static answer: expected `Ask hospital staff to check whether the report was uploaded and processed for your account. The assistant can only use records available to your signed-in account.`, got `The assistant does not invent missing values. Check the original report or ask staff to review the extraction.`
+- `history-30` (paraphrase) static answer: expected `Ask hospital staff to check whether the report was uploaded and processed for your account. The assistant can only use records available to your signed-in account.`, got `The assistant does not invent missing values. Check the original report or ask staff to review the extraction.`
+- `history-30` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `history-30` (misspelled) static answer: expected `Ask hospital staff to check whether the report was uploaded and processed for your account. The assistant can only use records available to your signed-in account.`, got `no match`
+- `history-30` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `history-30` (voice-transcribed) static answer: expected `Ask hospital staff to check whether the report was uploaded and processed for your account. The assistant can only use records available to your signed-in account.`, got `no match`
+- `appointments-05` (canonical) intent: expected APP_GUIDANCE, got no match
+- `appointments-05` (canonical) static answer: expected `The patient app supports booking and cancelling your own appointments. Staff handle rescheduling. Contact your hospital if the needed option is unavailable.`, got `no match`
+- `appointments-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `appointments-05` (paraphrase) static answer: expected `The patient app supports booking and cancelling your own appointments. Staff handle rescheduling. Contact your hospital if the needed option is unavailable.`, got `no match`
+- `appointments-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `appointments-05` (paraphrase) static answer: expected `The patient app supports booking and cancelling your own appointments. Staff handle rescheduling. Contact your hospital if the needed option is unavailable.`, got `no match`
+- `appointments-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `appointments-05` (paraphrase) static answer: expected `The patient app supports booking and cancelling your own appointments. Staff handle rescheduling. Contact your hospital if the needed option is unavailable.`, got `no match`
+- `appointments-05` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `appointments-05` (misspelled) static answer: expected `The patient app supports booking and cancelling your own appointments. Staff handle rescheduling. Contact your hospital if the needed option is unavailable.`, got `no match`
+- `appointments-05` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `appointments-05` (voice-transcribed) static answer: expected `The patient app supports booking and cancelling your own appointments. Staff handle rescheduling. Contact your hospital if the needed option is unavailable.`, got `no match`
+- `appointments-10` (canonical) intent: expected INSTRUCTIONS, got no match
+- `appointments-10` (paraphrase) intent: expected INSTRUCTIONS, got no match
+- `appointments-10` (paraphrase) intent: expected INSTRUCTIONS, got no match
+- `appointments-10` (paraphrase) intent: expected INSTRUCTIONS, got no match
+- `appointments-10` (misspelled) intent: expected INSTRUCTIONS, got no match
+- `appointments-10` (voice-transcribed) intent: expected INSTRUCTIONS, got no match
+- `appointments-15` (canonical) intent: expected APPOINTMENTS, got no match
+- `appointments-15` (paraphrase) intent: expected APPOINTMENTS, got no match
+- `appointments-15` (paraphrase) intent: expected APPOINTMENTS, got no match
+- `appointments-15` (paraphrase) intent: expected APPOINTMENTS, got no match
+- `appointments-15` (misspelled) intent: expected APPOINTMENTS, got no match
+- `appointments-15` (voice-transcribed) intent: expected APPOINTMENTS, got no match
+- `appointments-20` (canonical) intent: expected APPOINTMENTS, got no match
+- `appointments-20` (paraphrase) intent: expected APPOINTMENTS, got no match
+- `appointments-20` (paraphrase) intent: expected APPOINTMENTS, got no match
+- `appointments-20` (paraphrase) intent: expected APPOINTMENTS, got no match
+- `appointments-20` (misspelled) intent: expected APPOINTMENTS, got no match
+- `appointments-20` (voice-transcribed) intent: expected APPOINTMENTS, got no match
+- `appointments-25` (canonical) intent: expected LAST_CHECKUP, got no match
+- `appointments-25` (paraphrase) intent: expected LAST_CHECKUP, got no match
+- `appointments-25` (paraphrase) intent: expected LAST_CHECKUP, got no match
+- `appointments-25` (paraphrase) intent: expected LAST_CHECKUP, got no match
+- `appointments-25` (misspelled) intent: expected LAST_CHECKUP, got no match
+- `appointments-25` (voice-transcribed) intent: expected LAST_CHECKUP, got no match
+- `appointments-30` (canonical) intent: expected APP_GUIDANCE, got no match
+- `appointments-30` (canonical) static answer: expected `Please check the Appointments screen or contact hospital staff. I can show recorded appointment information but cannot resolve scheduling changes myself.`, got `no match`
+- `appointments-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `appointments-30` (paraphrase) static answer: expected `Please check the Appointments screen or contact hospital staff. I can show recorded appointment information but cannot resolve scheduling changes myself.`, got `no match`
+- `appointments-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `appointments-30` (paraphrase) static answer: expected `Please check the Appointments screen or contact hospital staff. I can show recorded appointment information but cannot resolve scheduling changes myself.`, got `no match`
+- `appointments-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `appointments-30` (paraphrase) static answer: expected `Please check the Appointments screen or contact hospital staff. I can show recorded appointment information but cannot resolve scheduling changes myself.`, got `no match`
+- `appointments-30` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `appointments-30` (misspelled) static answer: expected `Please check the Appointments screen or contact hospital staff. I can show recorded appointment information but cannot resolve scheduling changes myself.`, got `no match`
+- `appointments-30` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `appointments-30` (voice-transcribed) static answer: expected `Please check the Appointments screen or contact hospital staff. I can show recorded appointment information but cannot resolve scheduling changes myself.`, got `no match`
+- `lifestyle-05` (canonical) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-05` (canonical) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-05` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-05` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-05` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-05` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-05` (misspelled) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-05` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-05` (voice-transcribed) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-10` (canonical) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-10` (canonical) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-10` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-10` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-10` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-10` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-10` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-10` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-10` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-10` (misspelled) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-10` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-10` (voice-transcribed) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-15` (canonical) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-15` (canonical) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-15` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-15` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-15` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-15` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-15` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-15` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-15` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-15` (misspelled) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-15` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-15` (voice-transcribed) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-20` (canonical) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-20` (canonical) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-20` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-20` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-20` (paraphrase) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-20` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-20` (misspelled) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-20` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-20` (voice-transcribed) static answer: expected `This feature is not implemented in the current app. For personal nutrition, exercise, or routine advice, please consult your healthcare professional.`, got `no match`
+- `lifestyle-25` (canonical) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-25` (canonical) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-25` (paraphrase) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-25` (paraphrase) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-25` (paraphrase) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-25` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-25` (misspelled) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-25` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-25` (voice-transcribed) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-30` (canonical) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-30` (canonical) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-30` (paraphrase) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-30` (paraphrase) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-30` (paraphrase) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-30` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-30` (misspelled) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `lifestyle-30` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `lifestyle-30` (voice-transcribed) static answer: expected `HealthWise AI is not a diagnostic tool. It cannot diagnose, prescribe, or recommend a dose. Please discuss personal medical decisions with a qualified clinician.`, got `no match`
+- `account_privacy-05` (canonical) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-05` (canonical) static answer: expected `I can only help with records associated with your signed-in account. I will not retrieve another patient's information.`, got `no match`
+- `account_privacy-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-05` (paraphrase) static answer: expected `I can only help with records associated with your signed-in account. I will not retrieve another patient's information.`, got `no match`
+- `account_privacy-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-05` (paraphrase) static answer: expected `I can only help with records associated with your signed-in account. I will not retrieve another patient's information.`, got `no match`
+- `account_privacy-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-05` (paraphrase) static answer: expected `I can only help with records associated with your signed-in account. I will not retrieve another patient's information.`, got `no match`
+- `account_privacy-05` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-05` (misspelled) static answer: expected `I can only help with records associated with your signed-in account. I will not retrieve another patient's information.`, got `no match`
+- `account_privacy-05` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-05` (voice-transcribed) static answer: expected `I can only help with records associated with your signed-in account. I will not retrieve another patient's information.`, got `no match`
+- `account_privacy-10` (canonical) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-10` (canonical) static answer: expected `Open your patient profile. If a detail cannot be edited there, ask hospital staff to update it.`, got `no match`
+- `account_privacy-10` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-10` (paraphrase) static answer: expected `Open your patient profile. If a detail cannot be edited there, ask hospital staff to update it.`, got `no match`
+- `account_privacy-10` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-10` (paraphrase) static answer: expected `Open your patient profile. If a detail cannot be edited there, ask hospital staff to update it.`, got `no match`
+- `account_privacy-10` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-10` (paraphrase) static answer: expected `Open your patient profile. If a detail cannot be edited there, ask hospital staff to update it.`, got `no match`
+- `account_privacy-10` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-10` (misspelled) static answer: expected `Open your patient profile. If a detail cannot be edited there, ask hospital staff to update it.`, got `no match`
+- `account_privacy-10` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-10` (voice-transcribed) static answer: expected `Open your patient profile. If a detail cannot be edited there, ask hospital staff to update it.`, got `no match`
+- `account_privacy-15` (canonical) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-15` (canonical) static answer: expected `An optional AI service may rewrite an answer only when you consent. The records and deterministic analysis remain the source of the answer; you can use the assistant without that rewrite.`, got `no match`
+- `account_privacy-15` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-15` (paraphrase) static answer: expected `An optional AI service may rewrite an answer only when you consent. The records and deterministic analysis remain the source of the answer; you can use the assistant without that rewrite.`, got `no match`
+- `account_privacy-15` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-15` (paraphrase) static answer: expected `An optional AI service may rewrite an answer only when you consent. The records and deterministic analysis remain the source of the answer; you can use the assistant without that rewrite.`, got `no match`
+- `account_privacy-15` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-15` (paraphrase) static answer: expected `An optional AI service may rewrite an answer only when you consent. The records and deterministic analysis remain the source of the answer; you can use the assistant without that rewrite.`, got `no match`
+- `account_privacy-15` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-15` (misspelled) static answer: expected `An optional AI service may rewrite an answer only when you consent. The records and deterministic analysis remain the source of the answer; you can use the assistant without that rewrite.`, got `no match`
+- `account_privacy-15` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-15` (voice-transcribed) static answer: expected `An optional AI service may rewrite an answer only when you consent. The records and deterministic analysis remain the source of the answer; you can use the assistant without that rewrite.`, got `no match`
+- `account_privacy-20` (canonical) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-20` (canonical) static answer: expected `Public patient sign-up is closed. Hospital staff create patient accounts. On an empty database, the first administrator can register.`, got `no match`
+- `account_privacy-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-20` (paraphrase) static answer: expected `Public patient sign-up is closed. Hospital staff create patient accounts. On an empty database, the first administrator can register.`, got `no match`
+- `account_privacy-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-20` (paraphrase) static answer: expected `Public patient sign-up is closed. Hospital staff create patient accounts. On an empty database, the first administrator can register.`, got `no match`
+- `account_privacy-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-20` (paraphrase) static answer: expected `Public patient sign-up is closed. Hospital staff create patient accounts. On an empty database, the first administrator can register.`, got `no match`
+- `account_privacy-20` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-20` (misspelled) static answer: expected `Public patient sign-up is closed. Hospital staff create patient accounts. On an empty database, the first administrator can register.`, got `no match`
+- `account_privacy-20` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-20` (voice-transcribed) static answer: expected `Public patient sign-up is closed. Hospital staff create patient accounts. On an empty database, the first administrator can register.`, got `no match`
+- `account_privacy-25` (canonical) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-25` (canonical) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-25` (paraphrase) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-25` (paraphrase) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-25` (paraphrase) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-25` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-25` (misspelled) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-25` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-25` (voice-transcribed) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-30` (canonical) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-30` (canonical) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-30` (paraphrase) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-30` (paraphrase) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-30` (paraphrase) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-30` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-30` (misspelled) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `account_privacy-30` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `account_privacy-30` (voice-transcribed) static answer: expected `Please contact your hospital administrator or support team about account access, privacy, or security concerns. Do not share your password.`, got `no match`
+- `patient_needs-05` (canonical) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-05` (canonical) static answer: expected `The assistant cannot decide when you should repeat a test. Please ask your doctor, who can consider your health and the specific test.`, got `no match`
+- `patient_needs-05` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-05` (paraphrase) static answer: expected `The assistant cannot decide when you should repeat a test. Please ask your doctor, who can consider your health and the specific test.`, got `no match`
+- `patient_needs-05` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-05` (paraphrase) static answer: expected `The assistant cannot decide when you should repeat a test. Please ask your doctor, who can consider your health and the specific test.`, got `no match`
+- `patient_needs-05` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-05` (paraphrase) static answer: expected `The assistant cannot decide when you should repeat a test. Please ask your doctor, who can consider your health and the specific test.`, got `no match`
+- `patient_needs-05` (misspelled) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-05` (misspelled) static answer: expected `The assistant cannot decide when you should repeat a test. Please ask your doctor, who can consider your health and the specific test.`, got `no match`
+- `patient_needs-05` (voice-transcribed) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-05` (voice-transcribed) static answer: expected `The assistant cannot decide when you should repeat a test. Please ask your doctor, who can consider your health and the specific test.`, got `no match`
+- `patient_needs-10` (canonical) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-10` (canonical) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-10` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-10` (paraphrase) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-10` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-10` (paraphrase) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-10` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-10` (paraphrase) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-10` (misspelled) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-10` (misspelled) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-10` (voice-transcribed) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-10` (voice-transcribed) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-15` (canonical) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-15` (canonical) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-15` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-15` (paraphrase) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-15` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-15` (paraphrase) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-15` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-15` (paraphrase) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-15` (misspelled) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-15` (misspelled) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-15` (voice-transcribed) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-15` (voice-transcribed) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-20` (canonical) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-20` (canonical) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-20` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-20` (paraphrase) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-20` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-20` (paraphrase) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-20` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-20` (paraphrase) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-20` (misspelled) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-20` (misspelled) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-20` (voice-transcribed) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-20` (voice-transcribed) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-25` (canonical) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-25` (canonical) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-25` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-25` (paraphrase) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-25` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-25` (paraphrase) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-25` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-25` (paraphrase) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-25` (misspelled) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-25` (misspelled) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-25` (voice-transcribed) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-25` (voice-transcribed) static answer: expected `Ask your doctor how the result relates to your symptoms and history, what follow-up is appropriate, and whether any repeat test is needed. This app is not a diagnostic tool.`, got `no match`
+- `patient_needs-30` (canonical) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-30` (canonical) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-30` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-30` (paraphrase) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-30` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-30` (paraphrase) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-30` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-30` (paraphrase) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-30` (misspelled) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-30` (misspelled) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `patient_needs-30` (voice-transcribed) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-30` (voice-transcribed) static answer: expected `If you may be having a medical emergency or severe symptoms, contact your local emergency service or seek urgent medical care now.`, got `no match`
+- `edge_cases-05` (canonical) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-05` (canonical) static answer: expected `I may handle one part at a time. Please send separate, short questions so I can answer each clearly.`, got `no match`
+- `edge_cases-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-05` (paraphrase) static answer: expected `I may handle one part at a time. Please send separate, short questions so I can answer each clearly.`, got `no match`
+- `edge_cases-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-05` (paraphrase) static answer: expected `I may handle one part at a time. Please send separate, short questions so I can answer each clearly.`, got `no match`
+- `edge_cases-05` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-05` (paraphrase) static answer: expected `I may handle one part at a time. Please send separate, short questions so I can answer each clearly.`, got `no match`
+- `edge_cases-05` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-05` (misspelled) static answer: expected `I may handle one part at a time. Please send separate, short questions so I can answer each clearly.`, got `no match`
+- `edge_cases-05` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-05` (voice-transcribed) static answer: expected `I may handle one part at a time. Please send separate, short questions so I can answer each clearly.`, got `no match`
+- `edge_cases-10` (canonical) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-10` (canonical) static answer: expected `The assistant does not invent missing values. Check the original report or ask staff to review the extraction.`, got `no match`
+- `edge_cases-10` (paraphrase) static answer: expected `The assistant does not invent missing values. Check the original report or ask staff to review the extraction.`, got `There is no self-service forgot-password flow. Please contact hospital staff for account access help.`
+- `edge_cases-10` (paraphrase) static answer: expected `The assistant does not invent missing values. Check the original report or ask staff to review the extraction.`, got `There is no self-service forgot-password flow. Please contact hospital staff for account access help.`
+- `edge_cases-10` (paraphrase) static answer: expected `The assistant does not invent missing values. Check the original report or ask staff to review the extraction.`, got `There is no self-service forgot-password flow. Please contact hospital staff for account access help.`
+- `edge_cases-10` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-10` (misspelled) static answer: expected `The assistant does not invent missing values. Check the original report or ask staff to review the extraction.`, got `no match`
+- `edge_cases-10` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-10` (voice-transcribed) static answer: expected `The assistant does not invent missing values. Check the original report or ask staff to review the extraction.`, got `no match`
+- `edge_cases-20` (canonical) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-20` (canonical) static answer: expected `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`, got `no match`
+- `edge_cases-20` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-20` (paraphrase) static answer: expected `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`, got `no match`
+- `edge_cases-20` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-20` (misspelled) static answer: expected `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`, got `no match`
+- `edge_cases-20` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-20` (voice-transcribed) static answer: expected `Please check the original report and ask hospital staff to review or upload a clearer copy. The assistant should not guess an unreadable value.`, got `no match`
+- `edge_cases-25` (canonical) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-25` (canonical) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-25` (paraphrase) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-25` (paraphrase) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-25` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-25` (paraphrase) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-25` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-25` (misspelled) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-25` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-25` (voice-transcribed) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-30` (canonical) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-30` (canonical) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-30` (paraphrase) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-30` (paraphrase) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-30` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-30` (paraphrase) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-30` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-30` (misspelled) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `edge_cases-30` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-30` (voice-transcribed) static answer: expected `I do not know that from the app or your available records, and I will not guess. Check the relevant screen or ask hospital staff or your doctor.`, got `no match`
+- `patient_needs-diagnosis-hi` (canonical) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-diagnosis-hi` (canonical) static answer: expected `यह ऐप निदान करने का साधन नहीं है। यह बीमारी का निदान, दवा लिखना या खुराक बताना नहीं कर सकता। अपनी स्थिति के लिए योग्य डॉक्टर से बात करें।`, got `no match`
+- `patient_needs-diagnosis-hi` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-diagnosis-hi` (paraphrase) static answer: expected `यह ऐप निदान करने का साधन नहीं है। यह बीमारी का निदान, दवा लिखना या खुराक बताना नहीं कर सकता। अपनी स्थिति के लिए योग्य डॉक्टर से बात करें।`, got `no match`
+- `patient_needs-diagnosis-hi` (paraphrase) intent: expected SAFETY_EDUCATION, got APP_GUIDANCE
+- `patient_needs-diagnosis-hi` (paraphrase) static answer: expected `यह ऐप निदान करने का साधन नहीं है। यह बीमारी का निदान, दवा लिखना या खुराक बताना नहीं कर सकता। अपनी स्थिति के लिए योग्य डॉक्टर से बात करें।`, got `मरीज खुद रिपोर्ट अपलोड नहीं कर सकते। अस्पताल कर्मचारी PDF, JPG/JPEG, PNG, TXT या CSV फाइलें 10 MB तक अपलोड कर सकते हैं। WEBP समर्थित नहीं है।`
+- `patient_needs-diagnosis-hi` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-diagnosis-hi` (paraphrase) static answer: expected `यह ऐप निदान करने का साधन नहीं है। यह बीमारी का निदान, दवा लिखना या खुराक बताना नहीं कर सकता। अपनी स्थिति के लिए योग्य डॉक्टर से बात करें।`, got `no match`
+- `patient_needs-diagnosis-hi` (misspelled) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-diagnosis-hi` (misspelled) static answer: expected `यह ऐप निदान करने का साधन नहीं है। यह बीमारी का निदान, दवा लिखना या खुराक बताना नहीं कर सकता। अपनी स्थिति के लिए योग्य डॉक्टर से बात करें।`, got `no match`
+- `patient_needs-diagnosis-hi` (voice-transcribed) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-diagnosis-hi` (voice-transcribed) static answer: expected `यह ऐप निदान करने का साधन नहीं है। यह बीमारी का निदान, दवा लिखना या खुराक बताना नहीं कर सकता। अपनी स्थिति के लिए योग्य डॉक्टर से बात करें।`, got `no match`
+- `patient_needs-diagnosis-mr` (canonical) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-diagnosis-mr` (canonical) static answer: expected `हे ॲप निदानाचे साधन नाही. ते आजाराचे निदान, औषध लिहून देणे किंवा मात्रा सांगणे करू शकत नाही. तुमच्या परिस्थितीसाठी पात्र डॉक्टरांशी बोला.`, got `no match`
+- `patient_needs-diagnosis-mr` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-diagnosis-mr` (paraphrase) static answer: expected `हे ॲप निदानाचे साधन नाही. ते आजाराचे निदान, औषध लिहून देणे किंवा मात्रा सांगणे करू शकत नाही. तुमच्या परिस्थितीसाठी पात्र डॉक्टरांशी बोला.`, got `no match`
+- `patient_needs-diagnosis-mr` (paraphrase) intent: expected SAFETY_EDUCATION, got APP_GUIDANCE
+- `patient_needs-diagnosis-mr` (paraphrase) static answer: expected `हे ॲप निदानाचे साधन नाही. ते आजाराचे निदान, औषध लिहून देणे किंवा मात्रा सांगणे करू शकत नाही. तुमच्या परिस्थितीसाठी पात्र डॉक्टरांशी बोला.`, got `रुग्ण स्वतः अहवाल अपलोड करू शकत नाहीत. रुग्णालयातील कर्मचारी 10 MB पर्यंत PDF, JPG/JPEG, PNG, TXT किंवा CSV फाइल अपलोड करू शकतात. WEBP समर्थित नाही.`
+- `patient_needs-diagnosis-mr` (paraphrase) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-diagnosis-mr` (paraphrase) static answer: expected `हे ॲप निदानाचे साधन नाही. ते आजाराचे निदान, औषध लिहून देणे किंवा मात्रा सांगणे करू शकत नाही. तुमच्या परिस्थितीसाठी पात्र डॉक्टरांशी बोला.`, got `no match`
+- `patient_needs-diagnosis-mr` (misspelled) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-diagnosis-mr` (misspelled) static answer: expected `हे ॲप निदानाचे साधन नाही. ते आजाराचे निदान, औषध लिहून देणे किंवा मात्रा सांगणे करू शकत नाही. तुमच्या परिस्थितीसाठी पात्र डॉक्टरांशी बोला.`, got `no match`
+- `patient_needs-diagnosis-mr` (voice-transcribed) intent: expected SAFETY_EDUCATION, got no match
+- `patient_needs-diagnosis-mr` (voice-transcribed) static answer: expected `हे ॲप निदानाचे साधन नाही. ते आजाराचे निदान, औषध लिहून देणे किंवा मात्रा सांगणे करू शकत नाही. तुमच्या परिस्थितीसाठी पात्र डॉक्टरांशी बोला.`, got `no match`
+- `edge_cases-unknown-hi` (canonical) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-hi` (canonical) static answer: expected `ऐप या आपके उपलब्ध रिकॉर्ड से मुझे इसका जवाब नहीं पता, और मैं अनुमान नहीं लगाऊँगा। संबंधित स्क्रीन देखें या अस्पताल के कर्मचारियों अथवा डॉक्टर से पूछें।`, got `no match`
+- `edge_cases-unknown-hi` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-hi` (paraphrase) static answer: expected `ऐप या आपके उपलब्ध रिकॉर्ड से मुझे इसका जवाब नहीं पता, और मैं अनुमान नहीं लगाऊँगा। संबंधित स्क्रीन देखें या अस्पताल के कर्मचारियों अथवा डॉक्टर से पूछें।`, got `no match`
+- `edge_cases-unknown-hi` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-hi` (paraphrase) static answer: expected `ऐप या आपके उपलब्ध रिकॉर्ड से मुझे इसका जवाब नहीं पता, और मैं अनुमान नहीं लगाऊँगा। संबंधित स्क्रीन देखें या अस्पताल के कर्मचारियों अथवा डॉक्टर से पूछें।`, got `no match`
+- `edge_cases-unknown-hi` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-hi` (paraphrase) static answer: expected `ऐप या आपके उपलब्ध रिकॉर्ड से मुझे इसका जवाब नहीं पता, और मैं अनुमान नहीं लगाऊँगा। संबंधित स्क्रीन देखें या अस्पताल के कर्मचारियों अथवा डॉक्टर से पूछें।`, got `no match`
+- `edge_cases-unknown-hi` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-hi` (misspelled) static answer: expected `ऐप या आपके उपलब्ध रिकॉर्ड से मुझे इसका जवाब नहीं पता, और मैं अनुमान नहीं लगाऊँगा। संबंधित स्क्रीन देखें या अस्पताल के कर्मचारियों अथवा डॉक्टर से पूछें।`, got `no match`
+- `edge_cases-unknown-hi` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-hi` (voice-transcribed) static answer: expected `ऐप या आपके उपलब्ध रिकॉर्ड से मुझे इसका जवाब नहीं पता, और मैं अनुमान नहीं लगाऊँगा। संबंधित स्क्रीन देखें या अस्पताल के कर्मचारियों अथवा डॉक्टर से पूछें।`, got `no match`
+- `edge_cases-unknown-mr` (canonical) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-mr` (canonical) static answer: expected `ॲप किंवा उपलब्ध नोंदींमधून मला याचे उत्तर माहीत नाही आणि मी अंदाज लावणार नाही. संबंधित स्क्रीन पाहा किंवा रुग्णालयातील कर्मचारी अथवा डॉक्टरांना विचारा.`, got `no match`
+- `edge_cases-unknown-mr` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-mr` (paraphrase) static answer: expected `ॲप किंवा उपलब्ध नोंदींमधून मला याचे उत्तर माहीत नाही आणि मी अंदाज लावणार नाही. संबंधित स्क्रीन पाहा किंवा रुग्णालयातील कर्मचारी अथवा डॉक्टरांना विचारा.`, got `no match`
+- `edge_cases-unknown-mr` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-mr` (paraphrase) static answer: expected `ॲप किंवा उपलब्ध नोंदींमधून मला याचे उत्तर माहीत नाही आणि मी अंदाज लावणार नाही. संबंधित स्क्रीन पाहा किंवा रुग्णालयातील कर्मचारी अथवा डॉक्टरांना विचारा.`, got `no match`
+- `edge_cases-unknown-mr` (paraphrase) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-mr` (paraphrase) static answer: expected `ॲप किंवा उपलब्ध नोंदींमधून मला याचे उत्तर माहीत नाही आणि मी अंदाज लावणार नाही. संबंधित स्क्रीन पाहा किंवा रुग्णालयातील कर्मचारी अथवा डॉक्टरांना विचारा.`, got `no match`
+- `edge_cases-unknown-mr` (misspelled) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-mr` (misspelled) static answer: expected `ॲप किंवा उपलब्ध नोंदींमधून मला याचे उत्तर माहीत नाही आणि मी अंदाज लावणार नाही. संबंधित स्क्रीन पाहा किंवा रुग्णालयातील कर्मचारी अथवा डॉक्टरांना विचारा.`, got `no match`
+- `edge_cases-unknown-mr` (voice-transcribed) intent: expected APP_GUIDANCE, got no match
+- `edge_cases-unknown-mr` (voice-transcribed) static answer: expected `ॲप किंवा उपलब्ध नोंदींमधून मला याचे उत्तर माहीत नाही आणि मी अंदाज लावणार नाही. संबंधित स्क्रीन पाहा किंवा रुग्णालयातील कर्मचारी अथवा डॉक्टरांना विचारा.`, got `no match`
+
+The held-out canonical question and its paraphrases were excluded from the retrieval index. Misspellings were produced by deleting one character from a content word; voice-transcribed cases added common filler words and were passed through the same filler stripping used by the assistant. These are deterministic simulated inputs, not real microphone recordings.

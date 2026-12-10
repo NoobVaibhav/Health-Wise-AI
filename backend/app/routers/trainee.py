@@ -8,7 +8,7 @@ from app.core.permissions import ADMIN, DOCTOR, get_junior_profile as get_traine
 from app.database.connection import get_db
 from app.database.models import Department, Doctor, Patient, Referral, TraineeHistory, User
 from app.schemas.trainee import ReferralCreate, TraineeHistorySave, TraineeHistoryStart
-from app.services import audit_service, trainee_service as service
+from app.services import audit_service, notification_hooks, trainee_service as service
 from app.utils.validators import PathId, QueryId, SearchText
 
 router = APIRouter(prefix="/api/trainee", tags=["trainee"])
@@ -102,6 +102,7 @@ def create_referral(data: ReferralCreate, request: Request, user: User = Depends
         raise HTTPException(422, "The suggested department does not exist.")
     referral = service.create_referral(db, trainee, history, doctor, data.reason, data.urgent, data.suggested_department_id, data.book_at, user)
     audit_service.log_action(db, user, audit_service.REFERRAL_CREATED, "referral", referral.id, request, "urgent" if referral.urgent else None)
+    notification_hooks.referral_created(db, referral)
     return service.referral_out(referral)
 
 

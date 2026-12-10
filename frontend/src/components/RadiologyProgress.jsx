@@ -3,7 +3,8 @@ import { useState } from "react";
 import { ScanLine } from "lucide-react";
 import useFetch from "../hooks/useFetch";
 import useSave from "../hooks/useSave";
-import { getMyStudies, getPatientStudies, markStudySeen, openStudyFile } from "../services/diagnosticsApi";
+import StudyFileLink from "./StudyFileLink";
+import { getMyStudies, getPatientStudies, markStudySeen } from "../services/diagnosticsApi";
 import { ErrorBox } from "./Feedback";
 import { Section } from "./HealthCard";
 import { Button } from "./ui";
@@ -28,7 +29,7 @@ export default function RadiologyProgress({ patientId }) {
               <button type="button" className="font-bold text-brand-700 underline" onClick={() => setOpen(open === s.id ? null : s.id)}>{open === s.id ? "Hide the report" : "Read the report"}</button>
               {open === s.id && <div className="mt-2 space-y-1"><p className="whitespace-pre-wrap"><b>Findings:</b> {s.report.findings}</p><p className="whitespace-pre-wrap"><b>Impression:</b> {s.report.impression}</p>
                 {s.previous_studies.length > 0 && <p className="text-slate-600"><b>Earlier:</b> {s.previous_studies.map((p) => `${p.date}: ${p.impression}`).join("; ")}</p>}
-                <p className="flex flex-wrap gap-3">{s.files.map((f) => <button key={f.id} type="button" className="font-semibold text-brand-700 underline" onClick={() => openStudyFile(f.id)}>{f.filename}</button>)}</p></div>}
+                <p className="flex flex-wrap gap-3">{s.files.map((f) => <StudyFileLink key={f.id} file={f} />)}</p></div>}
             </div>)}
           {doctor && s.status === "APPROVED" && !s.doctor_seen_at && <Button variant="secondary" disabled={busy} onClick={async () => { if (await run(() => markStudySeen(s.id), "Marked as seen: the patient can now see it")) reload(); }}>I have seen this report</Button>}
         </li>))}</ul>

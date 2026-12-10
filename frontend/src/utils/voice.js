@@ -2,6 +2,7 @@
 // Nothing here records or stores audio. The browser may send the audio to its speech provider (see VOICE_NOTICE).
 // Every function is written so the chat keeps working by typing when voice is not available.
 import { speechText } from "./voiceText";
+import { transcribeVoice } from "../services/assistantApi";
 
 export { CONFIRM_TEXT, applyUnits, correctMedicalTerms, isNo, needsConfirmation, normaliseSpoken, sensitiveTerms } from "./voiceText";
 
@@ -9,11 +10,12 @@ export const LANG_TAGS = { en: "en-IN", hi: "hi-IN", mr: "mr-IN" };
 export const LANG_NAMES = { en: "English", hi: "हिन्दी", mr: "मराठी" };
 
 export const VOICE_NOTICE =
-  "When you use the microphone, your browser may send what you say to its speech service (for example Google for Chrome or Microsoft for Edge) to turn it into text. HealthWise AI does not record or keep your voice. You can always type instead.";
+  "When you use the microphone, your browser or HealthWise AI may send what you say to a speech provider to turn it into text. HealthWise AI does not keep the recording after transcription. You can always type instead.";
 
 const win = () => (typeof window === "undefined" ? {} : window);
 
-export const speechInputSupported = (w = win()) => Boolean(w.SpeechRecognition || w.webkitSpeechRecognition);
+export const speechInputSupported = (w = win()) =>
+  Boolean(w.SpeechRecognition || w.webkitSpeechRecognition || (w.navigator?.mediaDevices?.getUserMedia && w.MediaRecorder));
 export const speechOutputSupported = (w = win()) => Boolean(w.speechSynthesis && w.SpeechSynthesisUtterance);
 /** Android Chrome repeats the text in continuous mode, so there the browser's own end-of-speech is used and no pause time is applied. */
 export const supportsPauseControl = (w = win()) => !/Android/i.test(w.navigator?.userAgent || "") && !w.Capacitor?.isNativePlatform?.();
@@ -54,7 +56,66 @@ const QUIET_WAIT_MS = 20000;      // listening, but nothing at all (no words, no
  *  A watchdog ends a round in which the engine freezes (no event for a long time) and reports it as "stuck", so the screen never stays on "listening". */
 export function createListener({ lang = "en", continuous = false, pauseMs = null, onText, onError, onEnd, onStart }, w = win()) {
   const Recognition = w.SpeechRecognition || w.webkitSpeechRecognition;
-  if (!Recognition) return null;
+  if (!Recognition) {
+    if (!w.navigator?.mediaDevices?.getUserMedia || !w.MediaRecorder) return null;
+    let recorder = null;
+    let stream = null;
+    let chunks = [];
+    let active = false;
+    let timeoutId = null;
+    let stopped = false;
+    const finishStream = () => stream?.getTracks?.().forEach((track) => track.stop());
+    return {
+      start: async () => {
+        if (active) return;
+        active = true;
+        stopped = false;
+        chunks = [];
+        try {
+          stream = await w.navigator.mediaDevices.getUserMedia({ audio: true });
+          recorder = new w.MediaRecorder(stream);
+          recorder.ondataavailable = (event) => { if (event.data?.size) chunks.push(event.data); };
+          recorder.onstop = async () => {
+            finishStream();
+            if (!active || stopped) { onEnd?.(); return; }
+            active = false;
+            clearTimeout(timeoutId);
+            try {
+              const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+              const text = await transcribeVoice(blob, lang);
+              if (text) onText?.(text, true, { provider: "gemini" });
+              onEnd?.();
+            } catch {
+              onError?.("network");
+              onEnd?.();
+            }
+          };
+          recorder.start();
+          onStart?.();
+          timeoutId = setTimeout(() => recorder?.state !== "inactive" && recorder.stop(), 20000);
+        } catch (error) {
+          active = false;
+          finishStream();
+          onError?.(error?.name === "NotAllowedError" ? "denied" : "no-microphone");
+          onEnd?.();
+        }
+      },
+      stop: () => {
+        if (!active) return;
+        stopped = false;
+        clearTimeout(timeoutId);
+        if (recorder?.state !== "inactive") recorder.stop();
+      },
+      abort: () => {
+        stopped = true;
+        active = false;
+        clearTimeout(timeoutId);
+        if (recorder?.state !== "inactive") recorder.stop();
+        else finishStream();
+        onEnd?.();
+      },
+    };
+  }
   const rec = new Recognition();
   const usePause = Boolean(pauseMs) && supportsPauseControl(w) && !continuous;
   rec.lang = LANG_TAGS[lang] || LANG_TAGS.en;
@@ -66,6 +127,8 @@ export function createListener({ lang = "en", continuous = false, pauseMs = null
   let pauseTimer = null;
   let delivered = false;
   let ended = false;                                               // one end per round, whichever of the engine and the watchdog comes first
+  let discarded = false;
+  let failed = false;
   let last = { text: "", meta: {} };
   const disarm = () => { clearTimeout(watchdog); clearTimeout(pauseTimer); };
   const finish = () => { if (ended) return; ended = true; disarm(); onEnd?.(); };
@@ -75,6 +138,7 @@ export function createListener({ lang = "en", continuous = false, pauseMs = null
     watchdog = setTimeout(() => {
       if (ended) return;
       ended = true;
+      discarded = true;
       disarm();
       onError?.("stuck");
       try { (rec.abort || rec.stop).call(rec); } catch { /* already stopped */ }
@@ -92,13 +156,11 @@ export function createListener({ lang = "en", continuous = false, pauseMs = null
   rec.onresult = (event) => {
     arm(QUIET_WAIT_MS);
     let text = "";
-    let final = false;
     let confidence = null;
     let alternatives = [];
     for (let i = 0; i < event.results.length; i += 1) {
       const best = event.results[i][0];
       text += best.transcript;
-      final = final || event.results[i].isFinal;
       if (event.results[i].isFinal && typeof best.confidence === "number" && best.confidence > 0) confidence = best.confidence;
       if (i === event.results.length - 1) alternatives = Array.from({ length: event.results[i].length || 0 }, (_, k) => event.results[i][k]?.transcript).filter(Boolean);
     }
@@ -110,24 +172,31 @@ export function createListener({ lang = "en", continuous = false, pauseMs = null
       if (text) pauseTimer = setTimeout(deliver, pauseMs);
       return;
     }
-    onText?.(text, final, last.meta);
+    onText?.(text, false, last.meta);
   };
-  rec.onerror = (event) => { disarm(); onError?.(ERROR_KIND[event.error] || "other"); };
-  rec.onend = () => { if (usePause && !delivered && last.text) deliver(); finish(); };
+  rec.onerror = (event) => { failed = true; disarm(); onError?.(ERROR_KIND[event.error] || "other"); };
+  rec.onend = () => {
+    if (!discarded && !failed && !delivered) deliver();
+    finish();
+  };
   return {
     start: () => {
       delivered = false;
       ended = false;
+      discarded = false;
+      failed = false;
       last = { text: "", meta: {} };
       arm(START_WAIT_MS);
-      try { rec.start(); } catch { disarm(); onError?.("other"); }
+      try { rec.start(); } catch { failed = true; disarm(); onError?.("other"); finish(); }
     },
     stop: () => {
       try { rec.stop(); } catch { /* already stopped */ }
     },
     abort: () => {
+      discarded = true;
       disarm();
       try { (rec.abort || rec.stop).call(rec); } catch { /* already stopped */ }
+      finish();
     },
   };
 }

@@ -21,9 +21,26 @@ describe("the listener", () => {
     const l = createListener({ lang: "en", onText }, win());
     l.start();
     Rec.made[0].onresult(results("take two tablets", true, 0.62, ["take 2 tablets", "take to tablets"]));
-    expect(onText).toHaveBeenCalledWith("take two tablets", true, { confidence: 0.62, alternatives: ["take two tablets", "take 2 tablets", "take to tablets"] });
+    expect(onText).toHaveBeenCalledWith("take two tablets", false, { confidence: 0.62, alternatives: ["take two tablets", "take 2 tablets", "take to tablets"] });
+    Rec.made[0].onend();
+    expect(onText).toHaveBeenLastCalledWith("take two tablets", true, { confidence: 0.62, alternatives: ["take two tablets", "take 2 tablets", "take to tablets"] });
     expect(Rec.made[0].lang).toBe("en-IN");
     expect(Rec.made[0].maxAlternatives).toBe(3);
+  });
+
+  it("does not finalize an utterance just because an earlier result is final", () => {
+    const onText = vi.fn();
+    createListener({ onText }, win()).start();
+    const rec = Rec.made[0];
+    rec.onresult({ results: [
+      Object.assign([{ transcript: "what is ", confidence: 0.9 }], { isFinal: true }),
+      Object.assign([{ transcript: "my hemoglobin", confidence: 0 }], { isFinal: false }),
+    ] });
+
+    expect(onText).toHaveBeenLastCalledWith("what is my hemoglobin", false, { confidence: 0.9, alternatives: ["my hemoglobin"] });
+    expect(onText.mock.calls.some(([, final]) => final)).toBe(false);
+    rec.onend();
+    expect(onText).toHaveBeenLastCalledWith("what is my hemoglobin", true, { confidence: 0.9, alternatives: ["my hemoglobin"] });
   });
 
   it("a recogniser that freezes right after start is ended by the watchdog, once, and reported as stuck", () => {
@@ -80,6 +97,16 @@ describe("the listener", () => {
     expect(onText.mock.calls.every(([, final]) => final === false)).toBe(true);
     vi.advanceTimersByTime(400);
     expect(onText).toHaveBeenLastCalledWith("what is my hemoglobin", true, { confidence: null, alternatives: ["what is my hemoglobin"] });
+  });
+
+  it("keeps a partial transcript available but never submits it after an abort", () => {
+    const onText = vi.fn();
+    const l = createListener({ onText }, win());
+    l.start();
+    Rec.made[0].onresult(results("half a question", false));
+    l.abort();
+    expect(onText).toHaveBeenLastCalledWith("half a question", false, { confidence: null, alternatives: ["half a question"] });
+    expect(onText.mock.calls.some(([, final]) => final)).toBe(false);
   });
 
   it("without a pause time the recogniser's own end of speech is used, and on Android the pause time is never applied", () => {

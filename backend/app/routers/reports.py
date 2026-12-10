@@ -2,12 +2,13 @@
 
 IMPORTANT: a report is saved (file + database rows) ONLY after the whole analysis pipeline succeeded.
 Failed or non-health files are rejected and leave nothing behind."""
+import logging
 import os
 import uuid
+from datetime import date
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Response, UploadFile, status
-from fastapi.responses import FileResponse
 
 from app.core.config import from_backend_dir
 from sqlalchemy.orm import Session
@@ -20,13 +21,18 @@ from app.core.permissions import (
 from app.database.connection import get_db
 from app.database.models import Doctor, Patient, User
 from app.schemas.report import ReportDetail, ReportListItem
-from app.services import audit_service, report_service
+from app.services import audit_service, registry_service, report_service
 from app.services.report_parser import names_match
 from app.services.report_processor import process_report
 from app.services.serializers import analysis_visible_to, report_detail, report_list_item
 from app.utils.file_validation import get_extension, safe_filename, validate_size
+from app.services import notification_hooks
+from app.services.report_pdf import build_summary_pdf
+from app.utils.file_response import send_file
 from app.utils.paging import DEFAULT_PAGE, page_of_list
-from app.utils.validators import Offset, PageSize, PathId, QueryId, SearchText
+from app.utils.validators import Offset, PageSize, PathId, QueryId, SearchText, one_of
+
+SUMMARY_MODE = one_of("SHORT", "FULL", name="mode")
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
 
@@ -65,7 +71,8 @@ def upload_report(
     validate_size(content, settings.max_file_size)
 
     # Real processing. Raises a ReportError (with a clear message) if the file cannot be analyzed.
-    processed = process_report(filename, content)
+    allow_llm = registry_service.active_consent(db, patient.id, "AI_PROCESSING") is not None
+    processed = process_report(filename, content, allow_llm=allow_llm)
 
     # Success: only now store the file and the database rows.
     os.makedirs(settings.upload_dir, exist_ok=True)
@@ -82,6 +89,7 @@ def upload_report(
     audit_service.log_action(db, user, audit_service.REPORT_UPLOADED, "report", report.id, request, filename)
     audit_service.log_action(db, user, audit_service.REPORT_ANALYZED, "report", report.id, request,
                              f"{len(processed.parameters)} parameters via {processed.method}")
+    notification_hooks.report_uploaded(db, report, user.id)
 
     warnings = []
     if processed.patient_name and not names_match(processed.patient_name, patient.user.full_name):
@@ -154,4 +162,22 @@ def download_file(report_id: PathId, request: Request, user: User = Depends(get_
     if not path or not os.path.exists(path):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "The original file is no longer available.")
     audit_service.log_action(db, user, audit_service.REPORT_FILE_VIEWED, "report", report.id, request)
-    return FileResponse(path, filename=report.filename)
+    return send_file(path, report.filename)
+
+
+@router.get("/{report_id}/summary.pdf")
+def summary_pdf(report_id: PathId, request: Request, mode: SUMMARY_MODE = None, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """The summary as a real A4 PDF, made here so it is the same on every phone. It is made from the same report detail as the screen, so it shows exactly what this user may see
+    (a patient only after the doctor has reviewed the report), and it is sent from memory: nothing is stored."""
+    report = report_service.get_report_for_user(db, user, report_id)
+    detail = report_detail(report, user.role)
+    if not detail.analysis_visible:
+        raise forbidden()
+    try:
+        pdf = build_summary_pdf(detail, user.role, short=(mode or "FULL") == "SHORT")
+    except Exception:
+        logging.getLogger(__name__).exception("summary pdf failed for report %s", report_id)
+        raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR, "The summary could not be made. Please try again.")
+    audit_service.log_action(db, user, "REPORT_SUMMARY_DOWNLOADED", "report", report.id, request, (mode or "FULL").lower())
+    name = f"HealthWise_{'Summary' if mode == 'SHORT' else 'Analysis'}_{(report.report_date or date.today()).isoformat()}.pdf"
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})

@@ -211,12 +211,14 @@ def test_the_duplicate_endpoint_needs_staff_and_checks_input(client, world):
 # ------------------------------------------------------------------ consent, ABHA, insurance
 def test_consent_is_recorded_once_withdrawn_and_audited(client, world):
     pid = world.patient_id
-    assert client.post(f"/api/patient-registry/{pid}/consents", headers=world.employee, json={"kind": "treatment"}).status_code == 201
+    treatment = client.post(f"/api/patient-registry/{pid}/consents", headers=world.employee, json={"kind": "treatment"})
+    assert treatment.status_code == 201
     assert client.post(f"/api/patient-registry/{pid}/consents", headers=world.employee, json={"kind": "TREATMENT"}).status_code == 409
+    ai_consent = client.post(f"/api/patient-registry/{pid}/consents", headers=world.employee, json={"kind": "AI_PROCESSING"})
+    assert ai_consent.status_code == 201 and ai_consent.json()["kind"] == "AI_PROCESSING"
+    assert client.post(f"/api/patient-registry/{pid}/consents", headers=world.employee, json={"kind": "AI_PROCESSING"}).status_code == 409
     assert client.post(f"/api/patient-registry/{pid}/consents", headers=world.employee, json={"kind": "WHATEVER"}).status_code == 422
-    reg = client.get(f"/api/patient-registry/{pid}", headers=world.employee).json()
-    cid = reg["consents"][0]["id"]
-    assert client.post(f"/api/patient-registry/{pid}/consents/{cid}/withdraw", headers=world.employee).json()["active"] is False
+    assert client.post(f"/api/patient-registry/{pid}/consents/{treatment.json()['id']}/withdraw", headers=world.employee).json()["active"] is False
     assert client.post(f"/api/patient-registry/{pid}/consents", headers=world.employee, json={"kind": "TREATMENT", "given_by": "Father"}).status_code == 201     # given again after withdrawing
     assert client.post(f"/api/patient-registry/{pid}/consents/999999/withdraw", headers=world.employee).status_code == 404
     actions = {a["action"] for a in client.get("/api/admin/audit-logs?limit=200", headers=world.admin).json()}

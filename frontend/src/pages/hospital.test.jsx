@@ -54,6 +54,8 @@ describe("Patient registry panel", () => {
     expect(await screen.findByText("HW-26-000007")).toBeTruthy();
     expect(screen.getByLabelText("14-digit ABHA number").disabled).toBe(true);
     expect(screen.getByText(/Nothing is sent to any ABDM service/)).toBeTruthy();
+    await userEvent.selectOptions(screen.getByLabelText("Consent for"), "AI_PROCESSING");
+    expect(screen.getByText(/common identifiers are removed/)).toBeTruthy();
   });
 
   it("with the consent the number can be saved; the server message is shown when it refuses", async () => {

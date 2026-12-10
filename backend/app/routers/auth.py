@@ -14,7 +14,7 @@ from app.database.models import AuditLog, User, utcnow
 from app.schemas.auth import (
     ChangePasswordRequest, FirstAdminRequest, LoginRequest, OtpRequest, OtpVerify, TokenResponse, UserOut,
 )
-from app.services import audit_service, otp_service, user_service
+from app.services import audit_service, notification_hooks, otp_service, user_service
 from app.services.profile_service import avatar_version
 from app.utils.validators import NO_NAME_IN_PASSWORD, password_has_email_name
 
@@ -99,6 +99,7 @@ def login(data: LoginRequest, request: Request, db: Session = Depends(get_db)):
     if not user or not verify_password(data.password, user.password_hash):
         audit_service.log_action(db, user, audit_service.LOGIN_FAILED, "user", user.id if user else None, request,
                                  data.email.lower())
+        notification_hooks.repeated_failed_logins(db, email)
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Incorrect email or password.")
     if not user.is_active:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "This account has been deactivated. Please contact the admin.")

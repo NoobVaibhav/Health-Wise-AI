@@ -5,7 +5,7 @@ vi.mock("@capacitor/core", () => ({ Capacitor: { isNativePlatform: () => true } 
 vi.mock("@capacitor-community/speech-recognition", () => {
   h.community = {
     checkPermissions: vi.fn(async () => ({ speechRecognition: "granted" })), requestPermissions: vi.fn(async () => ({ speechRecognition: "granted" })), available: vi.fn(async () => ({ available: true })),
-    addListener: vi.fn(async () => ({ remove() {} })), start: vi.fn(async () => {}), stop: vi.fn(async () => {}), isListening: vi.fn(async () => ({ isListening: true })),
+    addListener: vi.fn(async () => ({ remove() {} })), start: vi.fn(async () => {}), stop: vi.fn(async () => {}), isListening: vi.fn(async () => ({ listening: true })),
   };
   return { SpeechRecognition: h.community };
 });
@@ -31,7 +31,7 @@ describe("the engine behind the Android app's recogniser can be swapped", () => 
     const listeners = {};
     const engine = {
       checkPermissions: async () => ({ speechRecognition: "granted" }), requestPermissions: async () => ({ speechRecognition: "granted" }), available: async () => ({ available: true }),
-      addListener: async (name, fn) => { listeners[name] = fn; return { remove() {} }; }, start: async (o) => { calls.push(["start", o.language]); }, stop: async () => { calls.push(["stop"]); }, isListening: async () => ({ isListening: true }),
+      addListener: async (name, fn) => { listeners[name] = fn; return { remove() {} }; }, start: async (o) => { calls.push(["start", o.language]); }, stop: async () => { calls.push(["stop"]); }, isListening: async () => ({ listening: true }),
     };
     setNativeSpeechEngine(engine);
     h.community.start.mockClear();

@@ -118,6 +118,30 @@ Install Tesseract (Windows installer: github.com/UB-Mannheim/tesseract/wiki; Ubu
    As Doctor open each one: type label, key statements, red flags, suggestions and draft patient tips ("Use as my advice").
    As Patient (after the doctor reviews) only the general tips appear. A file that is not a health report is still rejected.
 
+### Assistant Q&A demo and question-bank maintenance
+
+The patient assistant uses a curated local Q&A bank for app guidance and safety education. Questions about a patient's reports, appointments, prescriptions, or doctor advice still go through the existing authenticated database handlers. No patient data is seeded for this demo.
+
+1. Sign in as the seeded patient (`rahul.patil@healthwise.demo.com`, password `Demo@12345`) and open **Ask HealthWise**.
+2. Ask “Can patients upload their own lab reports?” The assistant explains that uploads are performed by hospital staff.
+3. Ask “Where can I see my past reports?” The assistant points to Reports or Health History. The seeded account has no reports, so ask “What is my latest HbA1c result?” to see the truthful empty-record response; no example result is fabricated.
+4. Ask “Can this app diagnose me?” to see the safety refusal and disclaimer. The emergency escalation is covered by the automated safety test; do not describe a real emergency as a demo prompt.
+5. Change the assistant language to Hindi or Marathi and ask where past reports are shown.
+
+The source catalog is `backend/scripts/build_assistant_qa.py`; the generated JSONL is `backend/app/data/assistant_qa.jsonl`. Each of eight categories has 30 English questions with three paraphrases; priority questions also have Hindi and Marathi entries. To add or edit entries, update the catalog, keep app claims consistent with the cited source files, then regenerate, validate, evaluate, and run tests:
+
+```powershell
+cd backend
+python scripts\build_assistant_qa.py
+python scripts\validate_assistant_qa.py
+python scripts\evaluate_assistant_qa.py
+python -m pytest -q tests\test_assistant_knowledge.py tests\test_patient_assistant.py
+```
+
+The evaluator uses only the held-out 20% of question rows, checks canonical/paraphrased/typo/filler-word variants, and writes measured results to `docs/ASSISTANT_QA_EVALUATION.md`. Its voice cases are simulated text, not microphone accuracy measurements. The approach, demo notes, and viva questions are in `docs/ASSISTANT_QA_VIVA.md`.
+
+The current held-out run has low retrieval coverage (7.4%) and 4.3% static-answer accuracy across all static cases. Treat this lexical Q&A layer as a prototype, not a production-quality general question-answering system; unmatched questions fall through to the existing assistant behavior. The evaluation report lists failures for manual review.
+
 ## 6. Tests
 
 ```bash

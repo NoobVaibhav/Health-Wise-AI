@@ -7,3 +7,6 @@ node_modules/
 dist/
 .pytest_cache/
 *.log
+
+# test builds of the Android app
+*.apk

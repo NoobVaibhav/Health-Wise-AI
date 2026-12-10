@@ -18,7 +18,7 @@ from app.schemas.doctor import (
 )
 from app.schemas.patient import PatientFull
 from app.schemas.report import ReportDetail, ReviewRequest
-from app.services import audit_service, dashboard_service, report_service
+from app.services import audit_service, dashboard_service, notification_hooks, report_service
 from app.services.history_service import build_timeline
 from app.services.prescription_service import list_prescriptions_for_user
 from app.services.serializers import (
@@ -116,6 +116,7 @@ def review(report_id: PathId, data: ReviewRequest, request: Request, user: User 
     report = report_service.get_report_for_user(db, user, report_id)
     report_service.review_report(db, report, doctor, data.decision.upper(), data.comment)
     audit_service.log_action(db, user, audit_service.REPORT_REVIEWED, "report", report.id, request, data.decision)
+    notification_hooks.report_reviewed(db, report, user.full_name)
     return report_detail(report, DOCTOR)
 
 

@@ -9,9 +9,10 @@ import { deleteConversation, getAssistantInfo, getSuggestions, sendChat } from "
 import { getErrorMessage } from "../../services/api";
 import {
   CONFIRM_TEXT, LANG_NAMES, VOICE_NOTICE, correctMedicalTerms, createListener, createSpeaker, createWakeListener, cue, detectLanguage, isNo, isNoise, isYes, matchVoiceCommand,
-  needsConfirmation, speechInputSupported, speechOutputSupported, startLevelMeter, supportsPauseControl, voiceErrorMessage, voicesFor,
+  needsConfirmation, speechInputSupported, speechOutputSupported, supportsPauseControl, voiceErrorMessage, voicesFor,
 } from "../../utils/voice";
 import { initialVoice, voiceReducer } from "../../utils/voiceMachine";
+import { logVoiceDiagnostic } from "../../utils/voiceDiagnostics";
 import VoicePanel from "./VoicePanel";
 import MicInfo, { MicInfoButton } from "./MicInfo";
 
@@ -102,12 +103,14 @@ export default function AssistantChat() {
   const [sounds, setSounds] = useState(() => store.get("hw_assistant_sounds", "yes") === "yes");
   const [aiConsent, setAiConsent] = useState(() => store.get("hw_assistant_ai", "no") === "yes");
   const [pitch, setPitch] = useState(() => Number(store.get("hw_assistant_pitch", "1")) || 1);
-  const [pauseMs, setPauseMs] = useState(() => Number(store.get("hw_assistant_pause", "0")) || 0);     // 0: the browser decides when a sentence ends; else how long a pause ends it (desktop)
+  const [pauseMs, setPauseMs] = useState(() => {
+    const saved = Number(store.get("hw_assistant_pause", "0"));
+    return [0, 3000, 5000].includes(saved) ? saved : 0;
+  });
   const [confirmBeforeSend, setConfirmBeforeSend] = useState(() => store.get("hw_assistant_check", "no") === "yes");   // spoken words go to the box to be checked, not straight to the server
   const [privateMode, setPrivateMode] = useState(() => store.get("hw_assistant_private", "no") === "yes");           // read only a short note aloud: the answer stays on the screen
-  const [bargeIn, setBargeIn] = useState(() => store.get("hw_assistant_barge", "no") === "yes");                     // talking over the assistant stops it (needs headphones)
   const [autoLang, setAutoLang] = useState(() => store.get("hw_assistant_autolang", "no") === "yes");                // the answer language follows what was said
-  const [level, setLevel] = useState(null);                  // live microphone level 0..1 while listening, when the browser allows it
+  const [voiceDiagnostics, setVoiceDiagnostics] = useState(false);
   const [info, setInfo] = useState(null);
   const [suggestions, setSuggestions] = useState([]);
   const [messages, setMessages] = useState([]);
@@ -141,7 +144,6 @@ export default function AssistantChat() {
   const api = useRef({});                                 // the latest functions, for timers and callbacks that outlive a render
   const timers = useRef(new Set());
   const pendingConfirm = useRef(null);                    // "Did I hear ...? Say yes or no": what was heard, waiting for the answer
-  const barge = useRef(null);                             // { listener, cut }: the recogniser that waits for the person to talk over the assistant
   const vocabRef = useRef([]);                            // this patient's own medicine names, for putting misheard words back
   const lastLang = useRef(null);                          // the language of the last question when it is chosen automatically
   /** A delayed call that is cancelled when the person leaves the page, so the microphone never starts on a page that is gone. */
@@ -152,13 +154,14 @@ export default function AssistantChat() {
 
   const inputOk = speechInputSupported();
   const outputOk = speechOutputSupported();
+  const logVoice = useCallback((event, details = {}) => {
+    if (voiceDiagnostics) logVoiceDiagnostic(event, { locale: `${language}-IN`, ...details });
+  }, [language, voiceDiagnostics]);
   const [voice, dispatchVoice] = useReducer(voiceReducer, initialVoice);     // idle, listening, hearing, thinking, speaking or error (utils/voiceMachine.js)
   const speaker = useMemo(() => createSpeaker({
     onState: (state) => {
       setSpeaking((s) => ({ id: state === "idle" ? null : speakingId.current, state }));
       dispatchVoice({ type: state === "idle" ? "SPEAK_END" : "SPEAK_START" });
-      const b = barge.current;
-      if (state === "idle" && b && !b.cut) { barge.current = null; b.listener?.abort(); }     // the speech ended: nobody is talking over it any more
     },
     onProblem: setSpeakNote,
   }), []);
@@ -180,17 +183,7 @@ export default function AssistantChat() {
     timers.current.clear();
     speaker.stop();
     listener.current?.abort();
-    const b = barge.current;
-    barge.current = null;
-    b?.listener?.abort();
   }, [speaker]);
-  useEffect(() => {                                       // the sound level for the meter: only while listening, only where the browser lets a second microphone use run beside the recogniser
-    if (!listening || !supportsPauseControl()) return undefined;
-    let alive = true;
-    let meter = null;
-    startLevelMeter(setLevel).then((m) => { if (alive) meter = m; else m?.stop(); });
-    return () => { alive = false; meter?.stop(); setLevel(null); };
-  }, [listening]);
   useEffect(() => {                                       // the list of installed voices arrives a moment after the page opens
     if (!outputOk) return undefined;
     const load = () => setVoices(voicesFor(language));
@@ -211,7 +204,6 @@ export default function AssistantChat() {
   const changePause = (v) => { setPauseMs(v); store.set("hw_assistant_pause", String(v)); };
   const changeCheck = (on) => { setConfirmBeforeSend(on); store.set("hw_assistant_check", on ? "yes" : "no"); };
   const changePrivate = (on) => { setPrivateMode(on); store.set("hw_assistant_private", on ? "yes" : "no"); };
-  const changeBarge = (on) => { setBargeIn(on); store.set("hw_assistant_barge", on ? "yes" : "no"); };
   const changeAutoLang = (on) => { setAutoLang(on); store.set("hw_assistant_autolang", on ? "yes" : "no"); };
   const changeRate = (value) => { setRate(value); store.set("hw_assistant_rate", String(value)); };
   const changeVoice = (name) => { setVoiceName(name); store.set("hw_assistant_voice", name); };
@@ -219,33 +211,16 @@ export default function AssistantChat() {
   const changeSounds = (on) => { setSounds(on); store.set("hw_assistant_sounds", on ? "yes" : "no"); };
   const changeConsent = (on) => { setAiConsent(on); store.set("hw_assistant_ai", on ? "yes" : "no"); };
 
-  const stopBarge = useCallback(() => { const b = barge.current; barge.current = null; b?.listener?.abort(); }, []);
   const answerLang = autoLang ? lastLang.current || language : language;
 
-  /** Reads an answer aloud: the short spoken version the server made from the same written answer (private mode: only a short note), or with full = true the whole written
-   *  answer ("tell me more"). With "interrupt by talking" on and a voice conversation going, a recogniser waits during the speech: the first words cut the speech short. */
+  /** Reads an answer aloud while speech recognition remains stopped, so the microphone cannot hear the assistant's voice. */
   const speak = useCallback((message, { then, speed, full = false } = {}) => {
     speakingId.current = message.id;
     setSpeakNote("");
     const emergency = message.safety === "EMERGENCY";
     const text = privateMode && !emergency && message.spoken_private ? message.spoken_private : !full && message.spoken ? message.spoken : message.text;
-    if (bargeIn && inputOk && handsFreeRef.current) {
-      stopBarge();
-      const state = { listener: null, cut: false };
-      state.listener = createListener({
-        lang: answerLang,
-        onText: (heardText, final, meta) => {
-          if (isNoise(heardText)) return;
-          if (!state.cut) { state.cut = true; speaker.stop(); }
-          if (final) { barge.current = null; api.current.onHeard(correctMedicalTerms(heardText, { lang: answerLang, vocabulary: vocabRef.current }), heardText, meta); }
-        },
-        onError: () => {},
-        onEnd: () => { if (barge.current === state && !state.cut) barge.current = null; },
-      });
-      if (state.listener) { barge.current = state; state.listener.start(); }
-    }
-    return speaker.speak(text, { lang: answerLang, rate: speed ?? rate, pitch, voiceName, limit: full ? 3000 : 900, onEnd: () => { stopBarge(); then?.(); } });
-  }, [speaker, answerLang, rate, pitch, voiceName, privateMode, bargeIn, inputOk, stopBarge]);
+    return speaker.speak(text, { lang: answerLang, rate: speed ?? rate, pitch, voiceName, limit: full ? 3000 : 900, onEnd: then });
+  }, [speaker, answerLang, rate, pitch, voiceName, privateMode]);
 
   // ------------------------------------------------------------------ the conversation
   const endHandsFree = useCallback((message = "") => {
@@ -254,9 +229,6 @@ export default function AssistantChat() {
     silent.current = 0;
     pendingConfirm.current = null;
     listener.current?.abort();
-    const b = barge.current;
-    barge.current = null;
-    b?.listener?.abort();
     setListening(false);
     setHeard("");
     dispatchVoice({ type: "STOP" });
@@ -410,6 +382,7 @@ export default function AssistantChat() {
     setVoiceMessage("");
     setHeard("");
     speaker.stop();
+    logVoice("listen_start", { mode: auto ? "hands-free" : "dictation" });
     let handled = false;
     let failedKind = null;
     dispatchVoice({ type: "LISTEN" });
@@ -422,12 +395,14 @@ export default function AssistantChat() {
         const shown = final ? correctMedicalTerms(text, { lang: language, vocabulary: vocabRef.current }) : text;
         setHeard(shown);
         setInput(shown);                               // shown in the box so the person can correct it before sending
+        if (final) logVoice("transcript", { transcript: text, corrected_transcript: shown, confidence: meta?.confidence ?? null });
         if (text) retries.current = 0;
         if (text && !final) dispatchVoice({ type: "HEARD" });
         if (final && auto && !handled) { handled = true; silent.current = 0; l?.stop(); setInput(""); api.current.onHeard(shown, text, meta); }
       },
       onError: (kind) => {
         failedKind = kind;
+        logVoice("error", { kind });
         if (kind === "no-speech" && auto) return;      // handled when this round ends
         if (auto && kind === "network" && retries.current < 1 && navigator.onLine !== false) {      // a network blip: one short retry before saying anything
           retries.current += 1;
@@ -440,27 +415,32 @@ export default function AssistantChat() {
         setVoiceMessage(voiceErrorMessage(kind));
         setListening(false);
         if (auto || handsFreeRef.current) endHandsFree(voiceErrorMessage(kind));
-        if (kind !== "no-speech" && kind !== "aborted") dispatchVoice({ type: "ERROR", kind });
+        if (kind !== "aborted") dispatchVoice({ type: "ERROR", kind });
         inputRef.current?.focus();
       },
       onEnd: () => {
+        logVoice("listen_end", { error: failedKind });
         setListening(false);
         dispatchVoice({ type: "LISTEN_END" });
         if (listener.current === l) listener.current = null;
         if (auto && !handled && handsFreeRef.current && failedKind !== "aborted") {
           silent.current += 1;                         // nothing was said this time
-          if (silent.current >= 2) { endHandsFree("I stopped listening because I did not hear anything. Tap the round button to talk again."); return; }
+          if (silent.current >= 2) {
+            endHandsFree("I stopped listening because I did not hear anything. Tap the round button to talk again.");
+            dispatchVoice({ type: "ERROR", kind: "no-speech" });
+            return;
+          }
           later(() => api.current.listen({ auto: true }), 200);
           return;
         }
         if (!auto) inputRef.current?.focus();
       },
     });
-    if (!l) { setVoiceMessage(voiceErrorMessage("unsupported")); endHandsFree(); inputRef.current?.focus(); return; }
+    if (!l) { setVoiceMessage(voiceErrorMessage("unsupported")); endHandsFree(); dispatchVoice({ type: "ERROR", kind: "unsupported" }); inputRef.current?.focus(); return; }
     listener.current = l;
     setListening(true);
     l.start();
-  }, [language, sounds, pauseMs, speaker, endHandsFree, later]);
+  }, [language, sounds, pauseMs, speaker, endHandsFree, later, logVoice]);
 
   const startHandsFree = () => {
     silent.current = 0;
@@ -470,7 +450,7 @@ export default function AssistantChat() {
     listen({ auto: true });
   };
   const startVoice = (what) => {
-    if (!inputOk) { setVoiceMessage(voiceErrorMessage("unsupported")); inputRef.current?.focus(); return; }
+    if (!inputOk) { setVoiceMessage(voiceErrorMessage("unsupported")); dispatchVoice({ type: "ERROR", kind: "unsupported" }); inputRef.current?.focus(); return; }
     if (store.get("hw_voice_notice", "no") !== "yes") { setVoiceNotice(what); return; }
     if (what === "hands") startHandsFree();
     else if (what === "wake") setWakeOn(true);
@@ -509,7 +489,7 @@ export default function AssistantChat() {
   const followUps = lastMessage?.role === "ASSISTANT" ? lastMessage.follow_ups || [] : [];
   const chips = followUps.length ? followUps : suggestions;                   // after an answer: what people usually ask next about it
   const showChips = !busy && chips.length > 0;
-  const orbState = voice.phase === "error" ? "idle" : voice.phase;          // after an error the round button is ready again; the message says what happened
+  const orbState = voice.phase;
   const lastAssistant = [...messages].reverse().find((m) => m.role === "ASSISTANT");
 
   return (
@@ -521,7 +501,7 @@ export default function AssistantChat() {
           <span className="sr-only">Answers use your own medical records. Nobody else can see this chat.</span>
         </p>
         <label className="flex shrink-0 items-center text-sm font-semibold text-slate-600"><span className="sr-only">Language</span>
-          <select value={language} onChange={(e) => changeLanguage(e.target.value)} className="h-11 max-w-[8.5rem] rounded-xl border border-slate-300 bg-white px-2 text-base focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-brand-400">
+          <select value={language} aria-label="Speech language" onChange={(e) => changeLanguage(e.target.value)} className="h-11 max-w-[8.5rem] rounded-xl border border-slate-300 bg-white px-2 text-base focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-brand-400">
             {Object.entries(LANG_NAMES).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
           </select>
         </label>
@@ -538,11 +518,13 @@ export default function AssistantChat() {
           </span>
         </div>)}
 
-      <VoicePanel state={orbState} compact={messages.length > 0} heard={heard} level={level} onOrb={onOrb} inputOk={inputOk} outputOk={outputOk} handsFree={handsFree} wakeOn={wakeOn} onWake={changeWake} wakeSupported={inputOk}
-        failed={voice.phase === "error"} canReplay={outputOk && Boolean(lastAssistant)} onReplay={() => lastAssistant && speak(lastAssistant)} errorText={voiceMessage}
+      <VoicePanel state={orbState} compact={messages.length > 0} heard={heard} onOrb={onOrb} inputOk={inputOk} outputOk={outputOk} handsFree={handsFree} wakeOn={wakeOn} onWake={changeWake} wakeSupported={inputOk}
+        canReplay={outputOk && Boolean(lastAssistant)} onReplay={() => lastAssistant && speak(lastAssistant)}
+        errorText={voice.phase === "error" ? voiceMessage || (voice.error === "send" ? failed?.message : voiceErrorMessage(voice.error)) : ""}
         voices={voices} voiceName={voiceName} onVoice={changeVoice} autoRead={autoRead} onAutoRead={changeAutoRead} sounds={sounds} onSounds={changeSounds} rate={rate} onRate={changeRate}
         pitch={pitch} onPitch={changePitch} pauseMs={pauseMs} onPause={changePause} pauseSupported={supportsPauseControl()} confirmBeforeSend={confirmBeforeSend} onConfirmBeforeSend={changeCheck}
-        privateMode={privateMode} onPrivateMode={changePrivate} bargeIn={bargeIn} onBargeIn={changeBarge} autoLang={autoLang} onAutoLang={changeAutoLang} />
+        privateMode={privateMode} onPrivateMode={changePrivate} autoLang={autoLang} onAutoLang={changeAutoLang}
+        voiceDiagnostics={voiceDiagnostics} onVoiceDiagnostics={setVoiceDiagnostics} />
 
       <div className="relative min-h-0 flex-1">
       <div className="h-full space-y-3 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4" role="log" aria-live="polite" aria-label="Conversation" onScroll={onLogScroll}>
@@ -629,7 +611,7 @@ export default function AssistantChat() {
             </div>
           </div>
         )}
-        {voiceMessage && <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">{voiceMessage}</p>}
+        {voiceMessage && voice.phase !== "error" && <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">{voiceMessage}</p>}
         {speakNote && <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">{speakNote}</p>}
         {listening && !handsFree && <p className="flex items-center gap-2 text-sm font-semibold text-red-700" role="status"><span className="flex h-4 items-end gap-0.5" aria-hidden="true"><i className="wave-bar" /><i className="wave-bar" /><i className="wave-bar" /><i className="wave-bar" /></span> Listening... speak now. You can edit the text before sending.</p>}
         <div className="flex items-end gap-2">

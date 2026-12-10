@@ -1,0 +1,12 @@
+{
+  "reviewed": false,
+  "note": "General wellbeing reminders in cautious, non-diagnostic wording. NOT yet reviewed by a clinician: keep health_nudges_enabled off until a clinician has read and approved every line. These tips never replace a doctor's advice.",
+  "tips": [
+    {"id": "water", "text": "Drinking enough water through the day is part of a healthy routine. Your doctor can tell you what is right for you."},
+    {"id": "walk", "text": "A short daily walk, if your doctor says it is fine for you, is a simple way to stay active."},
+    {"id": "sleep", "text": "A regular sleep time helps many people feel rested. Talk to your doctor if you often sleep badly."},
+    {"id": "meds", "text": "Keep your medicines in their original packs and take them as your doctor advised. Ask your pharmacist if you are unsure."},
+    {"id": "checkup", "text": "Regular check-ups help you and your doctor keep track of your health. Ask your doctor how often is right for you."},
+    {"id": "reports", "text": "Keep your health reports in one place. HealthWise AI keeps them for you, ready to show your doctor."}
+  ]
+}

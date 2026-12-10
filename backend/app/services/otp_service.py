@@ -9,6 +9,7 @@ Rules:
 """
 import hashlib
 import hmac
+import logging
 import secrets
 from datetime import timedelta
 
@@ -27,6 +28,7 @@ WINDOW_MINUTES = 10
 GENERIC = "If this number belongs to an account, a code has been sent."
 BAD_CODE = "That code is incorrect or has expired."
 PROFILES = (Patient, Doctor, Employee, PharmacyStaff, LabStaff, Nurse, RadiologyStaff)
+logger = logging.getLogger(__name__)
 
 
 def clean_phone(raw: str) -> str:
@@ -78,6 +80,7 @@ def request_code(db: Session, raw_phone: str, ip: str | None) -> dict:
     row.code_hash = _hash(code, row.id)
     db.commit()
     if get_settings().otp_demo_mode:
+        logger.warning("DEV MODE OTP for phone ending %s: %s (expires in %s minutes)", phone[-4:], code, VALID_MINUTES)
         out["demo_code"] = code                                       # local demo only: there is no SMS provider
     return out
 

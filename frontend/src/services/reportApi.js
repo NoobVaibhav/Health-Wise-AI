@@ -1,5 +1,6 @@
 import api from "./api";
 import { getPage } from "./paged";
+import { datedFileName, fetchFile } from "../utils/fileActions";
 
 /** Upload a real file for a patient. onProgress receives 0-100 for the upload part only. */
 export const uploadReport = (file, patientId, doctorId, onProgress) => {
@@ -23,8 +24,9 @@ export const refreshInsights = (id) => api.post(`/reports/${id}/insights/refresh
 export const deleteReport = (id) => api.delete(`/reports/${id}`).then((r) => r.data);
 export const reportFileUrl = (id) => `/api/reports/${id}/file`;
 
-/** The original file is private, so it is fetched with the login token and opened as a blob. */
-export const openReportFile = async (id) => {
-  const res = await api.get(`/reports/${id}/file`, { responseType: "blob" });
-  window.open(URL.createObjectURL(res.data), "_blank");
-};
+/** The original file is private: it is fetched with the sign-in header as a blob (see utils/fileActions.js) and shown in the in-app viewer. */
+export const fetchReportFile = (id, opts = {}) => fetchFile(`/reports/${id}/file`, { fallbackName: "HealthWise_Report.pdf", ...opts });
+
+/** The summary as a real PDF made by the server ("short" = one page, "full" = every result). */
+export const fetchReportSummary = (id, mode = "full", opts = {}) =>
+  fetchFile(`/reports/${id}/summary.pdf`, { params: { mode }, fallbackName: datedFileName(mode === "short" ? "Summary" : "Analysis", "pdf"), ...opts });

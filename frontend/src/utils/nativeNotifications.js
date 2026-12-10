@@ -92,6 +92,21 @@ export async function enableReminders(language = "en") {
   return state;
 }
 
+/** A test of the whole path: asks permission if needed, then shows one reminder on the phone about 5 seconds from now (in the notification bar, and as a popup on the screen).
+ *  It does not switch the reminders on or change any schedule. Returns "scheduled", or "denied" / "prompt" / "unsupported". */
+export async function showTestReminder(language = "en") {
+  if (!isNativeApp()) return "unsupported";
+  let state = await permissionState();
+  if (state !== "granted") {
+    try { state = (await LocalNotifications.requestPermissions()).display || "denied"; } catch { state = "denied"; }
+  }
+  if (state !== "granted") return state;
+  await ensureChannel(language);
+  const text = reminderText(language);
+  await LocalNotifications.schedule({ notifications: [{ id: 7, title: text.title, body: text.body, channelId: CHANNEL, schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }, extra: { url: REMINDER_URL } }] });
+  return "scheduled";
+}
+
 /** Switches the reminders off and removes the ones already scheduled on the phone. */
 export async function disableReminders() {
   store.set("no");

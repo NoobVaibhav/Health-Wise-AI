@@ -1,4 +1,5 @@
 import api from "./api";
+import { fetchFile } from "../utils/fileActions";
 
 // Laboratory results: the technician enters values, the pathologist approves, the doctor marks the result as seen (then the patient sees it).
 export const getLabTest = (id) => api.get(`/lab/tests/${id}`).then((r) => r.data);
@@ -20,8 +21,5 @@ export const approveStudy = (id) => api.post(`/radiology/orders/${id}/approve`).
 export const markStudySeen = (id) => api.post(`/radiology/orders/${id}/seen`).then((r) => r.data);
 export const getMyStudies = () => api.get("/radiology/my-studies").then((r) => r.data);
 export const getPatientStudies = (patientId) => api.get(`/radiology/patient/${patientId}/studies`).then((r) => r.data);
-/** Open a scan file in a new tab (the request carries the sign-in token, so it is fetched as a blob). */
-export const openStudyFile = async (fileId) => {
-  const res = await api.get(`/radiology/files/${fileId}`, { responseType: "blob" });
-  window.open(URL.createObjectURL(res.data), "_blank", "noopener");
-};
+/** A scan file, fetched with the sign-in header as a blob for the in-app viewer. */
+export const fetchStudyFile = (fileId, opts = {}) => fetchFile(`/radiology/files/${fileId}`, { fallbackName: "HealthWise_Scan", ...opts });

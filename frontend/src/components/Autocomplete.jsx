@@ -23,7 +23,8 @@ export default function Autocomplete({ value, onChange, options = [], placeholde
   useEffect(() => {
     const close = (e) => { if (box.current && !box.current.contains(e.target)) setOpen(false); };
     document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
+    document.addEventListener("touchstart", close, { passive: true });                  // a tap outside closes it on a phone too
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("touchstart", close); };
   }, []);
 
   const pick = (name) => { (onPick || onChange)(name); setOpen(false); };

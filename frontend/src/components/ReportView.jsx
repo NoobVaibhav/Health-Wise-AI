@@ -1,7 +1,6 @@
 // Shows one report of ANY kind (lab table, scan, ECG, summary ...). Used by every role; the BACKEND decides what is
 // included (patients get no analysis until a doctor has reviewed it, employees never get clinical content).
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 import { Bot, FileDown, Hourglass } from "lucide-react";
 import ReportPrintSheet from "./ReportPrintSheet";
 import SummaryPoints from "./SummaryPoints";
@@ -16,17 +15,16 @@ import { StatusPill } from "./StatusBadge";
 import { Hint } from "./Feedback";
 import { CoverageNote, OtherResults } from "./ReportCoverage";
 import { Button, fmtDate, fmtUtc, fmtUtcDate } from "./ui";
-import { openReportFile } from "../services/reportApi";
-import { getErrorMessage } from "../services/api";
-import { useToast } from "./Toast";
+import { fetchReportFile } from "../services/reportApi";
+import { useFileViewer } from "../context/FileViewerContext";
 import { useAuth } from "../context/AuthContext";
 
 export default function ReportView({ report, canOpenFile = true, onUseAsAdvice, onChanged }) {
-  const toast = useToast();
+  const viewer = useFileViewer();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [sheetMode, setSheetMode] = useState("full");
-  const open = () => openReportFile(report.id).catch((e) => toast(getErrorMessage(e), "error"));
+  const sheetMode = "full";                                    // the on-page sheet (Ctrl+P) always shows the full analysis; the menu now makes real PDFs on the server
+  const open = () => viewer.open((opts) => fetchReportFile(report.id, { ...opts, fallbackName: report.filename }), { title: report.filename });          // the viewer opens on the tap itself: no popup to be blocked
   const c = report.counts;
   const outside = c.ABOVE_RANGE + c.BELOW_RANGE;
   const isDoctor = user.role === "DOCTOR";
@@ -44,7 +42,7 @@ export default function ReportView({ report, canOpenFile = true, onUseAsAdvice, 
           <p className="mt-1"><span className="rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-800">{report.report_type_label}</span></p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {(isDoctor || isPatient) && report.analysis_visible && <><CopySummary text={report.ai_summary} /><DownloadMenu report={report} setMode={setSheetMode} /></>}
+          {(isDoctor || isPatient) && report.analysis_visible && <><CopySummary text={report.ai_summary} /><DownloadMenu report={report} /></>}
           {canOpenFile && <Button variant="secondary" onClick={open}><FileDown size={18} /> View the original report</Button>}
           <DeleteReportButton report={report} onDeleted={() => navigate(-1)} />
         </div>

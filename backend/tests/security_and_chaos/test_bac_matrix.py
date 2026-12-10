@@ -15,7 +15,7 @@ KNOWN_UNREACHABLE = {
     ("PUT", "/api/health-history/me"): "refuses everyone by design: the history is the doctors' record, a patient is told to ask the doctor",
     ("POST", "/api/lab/tests/{order_id}/approve"): "needs a pathologist, which this sweep has no actor for (covered by test_acceptance_workflows, workflow 2)",
 }
-NAMES = ["none", "PATIENT", "PHARMACY", "LAB", "INTERN", "NURSE", "EMPLOYEE", "ADMIN", "DOCTOR"]
+NAMES = ["none", "PATIENT", "PHARMACY", "LAB", "INTERN", "NURSE", "RADIOLOGY", "EMPLOYEE", "ADMIN", "DOCTOR"]
 
 
 def test_every_endpoint_denies_the_roles_it_is_not_meant_for_and_never_crashes(client, world):

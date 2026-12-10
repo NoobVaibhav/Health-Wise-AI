@@ -33,6 +33,12 @@ OWN_TRAIL = {
     "opd.py::call": "moves the queue only; the visit keeps its own history",
     "opd.py::save_consultation": "a draft; signing and every addendum are audited and a signed note is never changed",
 }
+for _name, _why in (
+        ("read_all", "marks the caller's own notifications as read; each keeps its read time"), ("mark_one_read", "marks one of the caller's own notifications as read; it keeps its read time"),
+        ("dismiss", "hides one of the caller's own notifications; the row keeps its status"), ("send_test", "a test message to the caller's own devices only, and rate-limited"),
+        ("dose_taken", "the patient's own adherence record: each dose keeps its status and the time it was answered"), ("dose_skip", "the patient's own adherence record: each dose keeps its status and the time it was answered"),
+        ("dose_snooze", "the patient's own adherence record: each dose keeps its snooze count and the new reminder time")):
+    OWN_TRAIL[f"notifications.py::{_name}"] = _why
 for _name in ("add_condition", "change_condition", "remove_condition", "add_medicine", "change_medicine", "remove_medicine", "add_admission", "change_admission", "remove_admission",
               "add_surgery", "change_surgery", "remove_surgery", "verify_record"):
     OWN_TRAIL[f"health_history.py::{_name}"] = "every change is kept in the history revisions with who, when and what changed"

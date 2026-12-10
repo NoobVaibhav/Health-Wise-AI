@@ -14,6 +14,9 @@ const MyHealthHistory = lazy(() => import("./pages/patient/MyHealthHistory"));
 const PatientAssistant = lazy(() => import("./pages/patient/Assistant"));
 const TakeHistory = lazy(() => import("./pages/doctor/TakeHistory"));
 const EmergencyCardPage = lazy(() => import("./pages/patient/EmergencyCardPage"));
+const NotificationCentre = lazy(() => import("./pages/shared/NotificationCentre"));
+const NotificationSettings = lazy(() => import("./pages/shared/NotificationSettings"));
+const MedicineSchedule = lazy(() => import("./pages/patient/MedicineSchedule"));
 
 const Appointments = lazy(() => import("./pages/shared/Appointments"));
 const PatientsList = lazy(() => import("./pages/shared/PatientsList"));
@@ -103,6 +106,8 @@ export default function App() {
         </Route>
         <Route element={<Layout />}>
           <Route path="/" element={<HomeRedirect />} />
+          <Route path="/notifications" element={<NotificationCentre />} />
+          <Route path="/notification-settings" element={<NotificationSettings />} />
 
           <Route path="/admin" element={<RoleRoute roles={["ADMIN"]} />}>
             <Route index element={<AdminDashboard />} />
@@ -214,6 +219,7 @@ export default function App() {
             <Route path="notes" element={<PatientNotes />} />
             <Route path="recommendations" element={<PatientRecommendations />} />
             <Route path="prescriptions" element={<PatientPrescriptions />} />
+            <Route path="medicines" element={<MedicineSchedule />} />
             <Route path="appointments" element={<Appointments />} />
             <Route path="profile" element={<Profile />} />
           </Route>

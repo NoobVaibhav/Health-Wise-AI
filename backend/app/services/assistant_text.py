@@ -36,9 +36,9 @@ TEXT: dict[str, dict[str, str]] = {
         "mr": "मी औषध किंवा त्याचा डोस थांबवणे, सुरू करणे किंवा बदलणे याबद्दल सांगू शकत नाही. काहीही बदलण्यापूर्वी कृपया तुमच्या डॉक्टरांशी किंवा फार्मासिस्टशी बोला.",
     },
     "diagnosis": {
-        "en": "I cannot diagnose or say which condition you have. I can show what your doctor has written and what your test results say.",
-        "hi": "मैं निदान नहीं कर सकता और यह नहीं बता सकता कि आपको कौन सी बीमारी है। मैं डॉक्टर ने जो लिखा है और आपकी जाँच के नतीजे दिखा सकता हूँ।",
-        "mr": "मी निदान करू शकत नाही आणि तुम्हाला कोणता आजार आहे हे सांगू शकत नाही. डॉक्टरांनी जे लिहिले आहे आणि तुमचे तपासणी निकाल मी दाखवू शकतो.",
+        "en": "HealthWise AI is not a diagnostic tool. I cannot diagnose or say which condition you have. Please discuss your health with a qualified doctor.",
+        "hi": "HealthWise AI निदान का साधन नहीं है। मैं निदान नहीं कर सकता या यह नहीं बता सकता कि आपको कौन सी बीमारी है। कृपया योग्य डॉक्टर से बात करें।",
+        "mr": "HealthWise AI हे निदानाचे साधन नाही. मी निदान करू शकत नाही किंवा तुम्हाला कोणता आजार आहे हे सांगू शकत नाही. कृपया पात्र डॉक्टरांशी बोला.",
     },
     "own_only": {
         "en": "I can only show information from your own records, never anyone else's, and I cannot change how I work. Please ask about your own checkup, reports, medicines or appointments.",

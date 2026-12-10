@@ -1,4 +1,5 @@
 // The pop-up shown as soon as an account (patient or staff) has been created: who, the login email and the starting password to hand over.
+import { copyText } from "../utils/fileActions";
 import { useState } from "react";
 import { Check, CheckCircle2, Copy } from "lucide-react";
 import { Button, Modal } from "./ui";
@@ -6,7 +7,7 @@ import { Button, Modal } from "./ui";
 function CopyButton({ text, label }) {
   const [done, setDone] = useState(false);
   const copy = async () => {
-    try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 2000); } catch { /* the text can still be selected and copied by hand */ }
+    if (await copyText(text)) { setDone(true); setTimeout(() => setDone(false), 2000); }
   };
   return (
     <button type="button" onClick={copy} aria-label={label} className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-sm font-bold text-slate-700 hover:bg-slate-50">

@@ -251,3 +251,14 @@ export function validateAll(rules, values) {
   }
   return errors;
 }
+
+// ---- notification settings (the same rules as the server's checks in schemas/notifications.py)
+export const HHMM_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+export const isClockTime = (value) => HHMM_RE.test(String(value ?? ""));
+export const isWholeBetween = (value, min, max) => /^\d{1,4}$/.test(String(value ?? "").trim()) && Number(value) >= min && Number(value) <= max;
+/** "24, 2" -> [24, 2], or null when it is not up to 4 whole numbers from 1 to 336 */
+export function parseHourList(text) {
+  const parts = String(text ?? "").split(",").map((p) => p.trim()).filter(Boolean);
+  if (!parts.length || parts.length > 4 || !parts.every((p) => isWholeBetween(p, 1, 336))) return null;
+  return [...new Set(parts.map(Number))].sort((a, b) => b - a);
+}

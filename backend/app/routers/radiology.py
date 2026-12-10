@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
-from fastapi.responses import FileResponse
+from app.utils.file_response import send_file
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -150,7 +150,7 @@ def download(file_id: PathId, request: Request, user: User = Depends(get_current
     if not os.path.exists(row.stored_path):
         raise HTTPException(404, "File not found.")
     audit_service.log_action(db, user, "RADIOLOGY_FILE_VIEWED", "radiology_order", order.id, request, row.filename)
-    return FileResponse(row.stored_path, filename=row.filename)
+    return send_file(row.stored_path, row.filename)
 
 
 @router.get("/my-studies")

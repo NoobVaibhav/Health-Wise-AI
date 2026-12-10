@@ -13,7 +13,7 @@ from app.core.errors import ReportError
 from app.database.connection import init_db
 from app.routers import (
     admin, appointments, auth, billing, catalog, dashboard, profile, lab, doctors, employees, health_history, clinical_intel, patient_assistant, patient_portal, patients, pharmacy,
-    prescriptions, reports, trainee, referrals, hospital, access, patient_registry, opd, nursing, emergency, ipd, referral_requests, countersign, radiology, diagnostics, stock, procurement, ot, bloodbank, finance, claims, integrations,
+    prescriptions, reports, trainee, referrals, hospital, access, patient_registry, opd, nursing, emergency, ipd, referral_requests, countersign, radiology, diagnostics, stock, procurement, ot, bloodbank, finance, claims, integrations, notifications,
 )
 from app.services.ocr_service import ocr_is_available
 from app.services.safety_filter import DISCLAIMER
@@ -41,12 +41,23 @@ def check_default_password() -> None:
         logger.warning("DEFAULT_PASSWORD is still the built-in value. Set your own in backend/.env before real use.")
 
 
+def settings_for_worker():
+    return get_settings()
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     check_default_password()
     check_secret()
     init_db()  # create tables on first start
+    worker = None
+    if settings_for_worker().notifications_worker:           # the notification delivery loop, only when switched on (NOTIFICATIONS_WORKER=true)
+        import asyncio
+        from app.services import notification_scheduler
+        worker = asyncio.create_task(notification_scheduler.loop())
     yield
+    if worker:
+        worker.cancel()
 
 
 app = FastAPI(title="HealthWise AI - Hospital Management", version="2.0.0", lifespan=lifespan,
@@ -55,7 +66,7 @@ app = FastAPI(title="HealthWise AI - Hospital Management", version="2.0.0", life
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in get_settings().cors_origins.split(",") if o.strip()],
-    allow_credentials=True, allow_methods=["*"], allow_headers=["*"], expose_headers=["X-Total-Count"],
+    allow_credentials=True, allow_methods=["*"], allow_headers=["*"], expose_headers=["X-Total-Count", "X-Unread-Count", "Content-Disposition", "Content-Length"],
 )
 
 
@@ -122,9 +133,10 @@ async def report_error_handler(_: Request, exc: ReportError):
 
 
 for module in (auth, admin, patients, doctors, employees, reports, appointments, prescriptions, pharmacy,
-               patient_portal, dashboard, catalog, lab, billing, profile, health_history, clinical_intel, patient_assistant, trainee, referrals, hospital, access, patient_registry, opd, nursing, emergency, ipd, referral_requests, countersign, radiology, diagnostics, stock, procurement, ot, bloodbank, finance, claims, integrations):
+               patient_portal, dashboard, catalog, lab, billing, profile, health_history, clinical_intel, patient_assistant, trainee, referrals, hospital, access, patient_registry, opd, nursing, emergency, ipd, referral_requests, countersign, radiology, diagnostics, stock, procurement, ot, bloodbank, finance, claims, integrations, notifications):
     app.include_router(module.router)
 app.include_router(doctors.directory)
+app.include_router(notifications.medicine)
 
 
 @app.get("/api/health", tags=["system"])

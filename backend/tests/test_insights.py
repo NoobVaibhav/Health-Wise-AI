@@ -136,7 +136,7 @@ def test_ai_output_is_filtered_and_personal_data_is_not_sent(monkeypatch):
     })
     monkeypatch.setattr(llm_service, "llm_is_configured", lambda: True)
     monkeypatch.setattr(llm_service, "_call_llm", lambda prompt, system=None: sent.append(prompt) or reply)
-    insights = report_processor.process_report("x.txt", sd.lines_to_text(sd.CHEST_XRAY_LINES)).insights
+    insights = report_processor.process_report("x.txt", sd.lines_to_text(sd.CHEST_XRAY_LINES), allow_llm=True).insights
     assert insights["source"] == "llm"
     assert "Consider comparing with earlier chest imaging and deciding on a CT." in insights["doctor_suggestions"]
     assert not any("500 mg" in d for d in insights["doctor_suggestions"])           # unsafe doctor text dropped
@@ -148,7 +148,7 @@ def test_ai_output_is_filtered_and_personal_data_is_not_sent(monkeypatch):
 def test_bad_ai_reply_falls_back_to_rules(monkeypatch):
     monkeypatch.setattr(llm_service, "llm_is_configured", lambda: True)
     monkeypatch.setattr(llm_service, "_call_llm", lambda prompt, system=None: "this is not json")
-    insights = report_processor.process_report("x.txt", sd.lines_to_text(sd.CHEST_XRAY_LINES)).insights
+    insights = report_processor.process_report("x.txt", sd.lines_to_text(sd.CHEST_XRAY_LINES), allow_llm=True).insights
     assert insights["source"] == "rules" and insights["doctor_suggestions"]
 
 

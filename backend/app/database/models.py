@@ -1034,7 +1034,7 @@ class PatientConsent(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     patient_id: Mapped[int] = mapped_column(ForeignKey("patients.id"), index=True)
-    kind: Mapped[str] = mapped_column(String(20), index=True)               # TREATMENT / DATA_SHARING / ABHA / PHOTO / RESEARCH
+    kind: Mapped[str] = mapped_column(String(20), index=True)               # TREATMENT / DATA_SHARING / ABHA / PHOTO / RESEARCH / AI_PROCESSING
     granted_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     recorded_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     given_by: Mapped[str | None] = mapped_column(String(150))                # the patient, or the relative who signed
@@ -2305,3 +2305,6 @@ class NotificationOutbox(Base):
     error: Mapped[str | None] = mapped_column(String(250))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     sent_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+from app.database import notification_models  # noqa: E402,F401  (registers the notification and medicine-reminder tables)

@@ -1,4 +1,5 @@
 """Sign in with a mobile number and a 6-digit code: one answer for known and unknown numbers, a short life, a limit of tries and requests, one account per number."""
+import logging
 from datetime import timedelta
 
 import pytest
@@ -52,6 +53,19 @@ def test_unknown_and_registered_numbers_get_the_same_answer_and_no_code_without_
 
 def test_demo_mode_shows_the_code_only_for_a_real_account(client, world, demo):
     assert "demo_code" in ask(client).json() and "demo_code" not in ask(client, "9111111111").json()
+
+
+def test_demo_code_is_logged_only_when_demo_mode_is_enabled(client, world, demo, caplog, monkeypatch):
+    with caplog.at_level(logging.WARNING, logger="app.services.otp_service"):
+        response = ask(client)
+    code = response.json()["demo_code"]
+    assert f"DEV MODE OTP for phone ending 9999: {code}" in caplog.text
+
+    monkeypatch.setattr(get_settings(), "otp_demo_mode", False)
+    caplog.clear()
+    with caplog.at_level(logging.WARNING, logger="app.services.otp_service"):
+        ask(client)
+    assert "DEV MODE OTP" not in caplog.text
 
 
 def test_wrong_codes_are_counted_and_five_of_them_kill_the_code(client, world, demo):

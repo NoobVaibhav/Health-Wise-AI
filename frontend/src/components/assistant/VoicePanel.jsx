@@ -30,9 +30,9 @@ function Orb({ state, onClick, disabled }) {
 }
 
 export default function VoicePanel({
-  state, compact, failed, heard, level, onOrb, onReplay, canReplay, inputOk, outputOk, handsFree, wakeOn, onWake, wakeSupported,
+  state, compact, heard, onOrb, onReplay, canReplay, inputOk, outputOk, handsFree, wakeOn, onWake, wakeSupported, errorText,
   voices, voiceName, onVoice, autoRead, onAutoRead, sounds, onSounds, rate, onRate, pitch, onPitch, pauseMs, onPause, pauseSupported,
-  confirmBeforeSend, onConfirmBeforeSend, privateMode, onPrivateMode, bargeIn, onBargeIn, autoLang, onAutoLang,
+  confirmBeforeSend, onConfirmBeforeSend, privateMode, onPrivateMode, autoLang, onAutoLang, voiceDiagnostics, onVoiceDiagnostics,
 }) {
   const s = STATES[state];
   const menu = useRef(null);
@@ -48,8 +48,7 @@ export default function VoicePanel({
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
   }, []);
   return (
-    <div className={`relative shrink-0 border-b border-slate-100 px-3 py-1.5 transition-colors sm:px-5 sm:py-2 ${failed && state === "idle" ? "bg-slate-100" : s.tint || "bg-slate-50/60"}`}>
-      <p className="sr-only" aria-live="polite">{failed && state === "idle" ? "Something went wrong. You can tap the round button to try again, or type." : ""}</p>
+    <div className={`relative shrink-0 border-b border-slate-100 px-3 py-1.5 transition-colors sm:px-5 sm:py-2 ${s.tint || "bg-slate-50/60"}`}>
       <div className="flex items-center gap-3">
         <Orb state={state} onClick={onOrb} disabled={state === "thinking"} />
         <div className="min-w-0 flex-1" aria-live="polite">
@@ -58,10 +57,6 @@ export default function VoicePanel({
             {LISTENING.includes(state) && heard ? <span className="font-semibold text-slate-800">&ldquo;{heard}&rdquo;</span> : (handsFree && state === "idle" ? "" : s.hint)}
             {!inputOk && state === "idle" && "Voice input is not available in this browser, but you can type and listen to answers."}
           </p>
-          {LISTENING.includes(state) && typeof level === "number" && (
-            <span role="meter" aria-label="Microphone level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)} className="mt-1 block h-1.5 w-32 max-w-full overflow-hidden rounded-full bg-rose-100">
-              <i className="block h-full rounded-full bg-rose-500 transition-[width] duration-100" style={{ width: `${Math.max(4, Math.round(level * 100))}%` }} />
-            </span>)}
           {handsFree && <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-900">Hands-free conversation is on</p>}
           {wakeOn && !handsFree && <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-bold text-violet-900"><Ear size={12} aria-hidden="true" /> Waiting for &ldquo;Hey HealthWise&rdquo;</p>}
         </div>
@@ -99,13 +94,13 @@ export default function VoicePanel({
             {inputOk && pauseSupported && (
               <label className="block font-semibold text-slate-700">Wait after I stop talking
                 <select value={pauseMs} onChange={(e) => onPause(Number(e.target.value))} className="mt-1 h-11 w-full rounded-xl border border-slate-300 bg-white px-2 text-base">
-                  <option value={0}>Normal (the browser decides)</option><option value={1800}>Wait a little longer</option><option value={3000}>Wait much longer (I speak slowly)</option>
+                  <option value={0}>Normal (the browser decides)</option><option value={3000}>Wait 3 seconds</option><option value={5000}>Wait 5 seconds (for longer pauses)</option>
                 </select>
               </label>
             )}
             {inputOk && <label className="flex min-h-11 items-center gap-2.5 text-slate-700"><input type="checkbox" checked={confirmBeforeSend} onChange={(e) => onConfirmBeforeSend(e.target.checked)} className="h-5 w-5 shrink-0" /> Show what I said first, and let me check it before it is sent</label>}
             {inputOk && <label className="flex min-h-11 items-start gap-2.5 text-slate-700"><input type="checkbox" checked={autoLang} onChange={(e) => onAutoLang(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" /> <span>Choose the answer language from what I say (Hindi and English mixed is understood)</span></label>}
-            {inputOk && outputOk && <label className="flex min-h-11 items-start gap-2.5 text-slate-700"><input type="checkbox" checked={bargeIn} onChange={(e) => onBargeIn(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" /> <span>Let me interrupt by talking. Use headphones: on a speaker the assistant would hear itself.</span></label>}
+            {inputOk && <label className="flex min-h-11 items-start gap-2.5 text-slate-700"><input type="checkbox" checked={voiceDiagnostics} onChange={(e) => onVoiceDiagnostics(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" /> <span>Log voice diagnostics to this browser's console. This includes timestamps, language, recognized text and errors; it is not uploaded or saved. Turn it off after testing.</span></label>}
             {wakeSupported && (
               <label className="flex min-h-11 items-center gap-2.5 text-slate-700">
                 <input type="checkbox" checked={wakeOn} onChange={(e) => onWake(e.target.checked)} className="h-5 w-5 shrink-0" />
@@ -116,6 +111,14 @@ export default function VoicePanel({
           </div>
         </details>
       </div>
+      {state === "error" && (
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+          <span>{errorText || "Voice input did not work. Please try again or type your question."}</span>
+          <button type="button" onClick={onOrb} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-white px-3 font-semibold text-red-800 ring-1 ring-red-300 hover:bg-red-100">
+            <RotateCcw size={15} aria-hidden="true" /> Try again
+          </button>
+        </div>
+      )}
     </div>
   );
 }

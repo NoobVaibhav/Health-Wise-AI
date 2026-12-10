@@ -32,7 +32,10 @@ const fakeSpeech = () => {
   localStorage.setItem("hw_voice_notice", "yes");
   localStorage.setItem("hw_assistant_sounds", "no");
 };
-const hear = (rec, text, isFinal = true, confidence) => act(async () => { rec.onresult({ results: [Object.assign([{ transcript: text, confidence }], { isFinal })] }); });
+const hear = (rec, text, isFinal = true, confidence) => act(async () => {
+  rec.onresult({ results: [Object.assign([{ transcript: text, confidence }], { isFinal })] });
+  if (isFinal) rec.onend?.();
+});
 const open = () => render(<MemoryRouter><AssistantChat /></MemoryRouter>);
 const orb = () => screen.getByRole("button", { name: "Start talking with HealthWise" });
 
@@ -188,12 +191,12 @@ describe("what was heard", () => {
     await userEvent.click(orb());
     await hear(recs[0], "मेरा क्रिएटिनिन कितना है");
     await waitFor(() => expect(sendChat).toHaveBeenCalledWith(expect.objectContaining({ language: "hi" })));
-    expect(screen.getByLabelText("Language").value).toBe("en");
+    expect(screen.getByLabelText("Speech language").value).toBe("en");
   });
 });
 
 describe("talking over the assistant", () => {
-  it("with 'let me interrupt' on, the first words cut the speech short and the new question is answered", async () => {
+  it("keeps the microphone stopped while the assistant speaks, even if an old barge-in preference exists", async () => {
     fakeSpeech();
     localStorage.setItem("hw_assistant_barge", "yes");
     sendChat.mockResolvedValue(reply());
@@ -201,22 +204,7 @@ describe("talking over the assistant", () => {
     await userEvent.click(orb());
     await hear(recs[0], "what is my vitamin d level");
     await waitFor(() => expect(said.length).toBe(1));
-    await waitFor(() => expect(recs.length).toBe(2));                                         // a recogniser waits while the answer is spoken
-    cancel.mockClear();
-    await hear(recs[1], "what about my", false);
-    expect(cancel).toHaveBeenCalled();                                                        // the speech stops at the first words
-    await hear(recs[1], "what about my medicines", true);
-    await waitFor(() => expect(sendChat).toHaveBeenCalledTimes(2));
-    expect(sendChat).toHaveBeenLastCalledWith(expect.objectContaining({ message: "what about my medicines" }));
-  });
-
-  it("without it, nothing listens while the assistant speaks (so it never hears itself)", async () => {
-    fakeSpeech();
-    sendChat.mockResolvedValue(reply());
-    open();
-    await userEvent.click(orb());
-    await hear(recs[0], "what is my vitamin d level");
-    await waitFor(() => expect(said.length).toBe(1));
     expect(recs.length).toBe(1);
+    expect(screen.queryByText(/Let me interrupt by talking/)).toBeNull();
   });
 });

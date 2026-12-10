@@ -9,6 +9,7 @@ import DisclaimerBanner from "./DisclaimerBanner";
 import ErrorBoundary from "./ErrorBoundary";
 import { Loading } from "./Feedback";
 import { useAuth } from "../context/AuthContext";
+import { NotificationsProvider } from "../context/NotificationsContext";
 
 // Pages that fill the screen exactly (no page scroll): the page inside owns its own scrolling region, like a chat with its input bar pinned at the bottom.
 const FILL_PAGES = ["/patient/assistant"];
@@ -23,6 +24,7 @@ export default function Layout() {
   const staff = !tabs;                     // staff: icon rail on a tablet, full sidebar from 1280 px. The patient frame is unchanged.
   const { rail } = useLayoutMode();
   return (
+    <NotificationsProvider>
     <div className={fill ? "flex h-dvh flex-col overflow-hidden" : "min-h-dvh"}>
       {staff && rail && <NavRail onExpand={() => setMenuOpen(true)} />}
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} staff={staff} />
@@ -36,5 +38,6 @@ export default function Layout() {
       </div>
       {tabs && <BottomNav />}
     </div>
+    </NotificationsProvider>
   );
 }

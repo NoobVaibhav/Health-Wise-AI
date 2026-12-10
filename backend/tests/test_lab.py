@@ -101,6 +101,32 @@ def test_uploading_the_result_completes_the_test_and_sends_it_to_the_doctor(clie
     assert post_status(client, lab, oid, "REJECTED", note="too late").status_code == 409
 
 
+def test_uploaded_lab_result_uses_llm_only_with_active_ai_consent(client, world, lab, monkeypatch):
+    from app.services import llm_service
+
+    calls = []
+    monkeypatch.setattr(llm_service, "llm_is_configured", lambda: True)
+    monkeypatch.setattr(llm_service, "_call_llm", lambda prompt, system=llm_service.SYSTEM_PROMPT: calls.append(prompt) or "{}")
+
+    advise(client, world)
+    orders = lab_tests(client, lab)
+    first, second = (orders[name]["id"] for name in ("Complete Blood Count (CBC)", "Lipid profile"))
+    post_status(client, lab, first, "SAMPLE_COLLECTED")
+    post_status(client, lab, second, "SAMPLE_COLLECTED")
+
+    no_consent = client.post(f"{L}/tests/{first}/result", headers=lab, files={"file": ("cbc.txt", result_file())})
+    assert no_consent.status_code == 200 and calls == []
+
+    consent = client.post(
+        f"/api/patient-registry/{world.patient_id}/consents",
+        headers=world.employee,
+        json={"kind": "AI_PROCESSING"},
+    )
+    assert consent.status_code == 201, consent.text
+    with_consent = client.post(f"{L}/tests/{second}/result", headers=lab, files={"file": ("lipid.txt", result_file())})
+    assert with_consent.status_code == 200 and len(calls) == 2
+
+
 def test_a_result_with_another_patients_name_is_not_saved_unless_confirmed(client, world, lab):
     advise(client, world, tests=("Lipid profile",))
     oid = lab_tests(client, lab)["Lipid profile"]["id"]

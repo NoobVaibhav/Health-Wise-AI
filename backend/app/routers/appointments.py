@@ -16,6 +16,7 @@ from app.schemas.appointment import STATUSES, AppointmentCreate, AppointmentOut,
 from app.services import appointment_rules as rules, audit_service
 from app.utils import clock
 from app.services.serializers import appointment_out
+from app.services import notification_hooks
 from app.utils.locking import lock
 from app.utils.validators import PathId, QueryId, one_of
 
@@ -69,6 +70,7 @@ def create_appointment(data: AppointmentCreate, request: Request, user: User = D
         raise HTTPException(status.HTTP_409_CONFLICT, "This doctor already has an appointment at that time.")
     db.refresh(appointment)
     audit_service.log_action(db, user, audit_service.APPOINTMENT_CREATED, "appointment", appointment.id, request)
+    notification_hooks.appointment_created(db, appointment, user.id)       # a failure here is logged and never fails the booking
     return appointment_out(appointment, user.role)
 
 
@@ -141,6 +143,7 @@ def update_appointment(appointment_id: PathId, data: AppointmentUpdate, request:
         raise forbidden()
 
     lock(db, appointment)                                    # two people changing the same appointment take turns
+    old_status, old_time = appointment.status, appointment.scheduled_at
     moving = data.scheduled_at is not None and data.scheduled_at != appointment.scheduled_at
     rules.check_status_change(appointment.status, new_status, data.scheduled_at if moving else appointment.scheduled_at)
     if moving:
@@ -163,4 +166,5 @@ def update_appointment(appointment_id: PathId, data: AppointmentUpdate, request:
         raise HTTPException(status.HTTP_409_CONFLICT, "This doctor already has an appointment at that time.")
     audit_service.log_action(db, user, audit_service.APPOINTMENT_UPDATED, "appointment", appointment.id, request,
                              new_status)
+    notification_hooks.appointment_updated(db, appointment, user.id, old_status, old_time)
     return appointment_out(appointment, user.role)

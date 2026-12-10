@@ -108,15 +108,31 @@ def delete_report(db: Session, report: HealthReport) -> str:
 
 
 def refresh_insights(db: Session, report: HealthReport) -> HealthReport:
-    """Build the insights again from the stored text / values (for example after an AI key was added)."""
-    from app.services import insight_service, llm_service
+    """Rebuild from stored facts; external AI is used only while AI_PROCESSING consent is active."""
+    from app.services import insight_service, llm_service, registry_service
+    from app.services.parameter_catalog import get_parameter_info
     from app.services.serializers import effective_report_type, stored_insights  # local import: avoids a cycle
 
+    allow_llm = registry_service.active_consent(db, report.patient_id, "AI_PROCESSING") is not None
     if report.parameters:
         # lab report: rebuild from the stored, already-classified values (stored_insights does exactly that)
         saved, report.insights_json = report.insights_json, None
         insights = stored_insights(report)
         report.insights_json = saved
+        if insights is None:
+            items = []
+            for p in report.parameters:
+                info = get_parameter_info(p.normalized_name)
+                items.append(insight_service.LabItem(
+                    p.normalized_name,
+                    info.category if info else None,
+                    p.status,
+                    p.value,
+                    p.unit,
+                    p.reference_low,
+                    p.reference_high,
+                ))
+            insights = insight_service.build_lab_insights(items)
         kind = "LAB"
         insights["summary"] = report.ai_summary or insights["summary"]
     else:
@@ -124,7 +140,7 @@ def refresh_insights(db: Session, report: HealthReport) -> HealthReport:
         if kind == "LAB":
             kind = insight_service.detect_report_type(report.extracted_text or "")
         insights = insight_service.build_narrative_insights(report.extracted_text or "", kind)
-    insights = llm_service.enhance_insights(report.extracted_text or "", kind, insights)
+    insights = llm_service.enhance_insights(report.extracted_text or "", kind, insights, allow_llm=allow_llm)
     report.report_type = kind
     report.insights_json = json.dumps(insights)
     if kind != "LAB":

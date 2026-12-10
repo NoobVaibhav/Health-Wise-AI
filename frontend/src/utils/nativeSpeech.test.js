@@ -11,7 +11,7 @@ vi.mock("@capacitor-community/speech-recognition", () => ({
     addListener: vi.fn(async (name, fn) => { h.handlers[name] = fn; return { remove: () => { delete h.handlers[name]; } }; }),
     start: vi.fn(async () => {}),
     stop: vi.fn(async () => {}),
-    isListening: vi.fn(async () => ({ isListening: h.listening })),
+    isListening: vi.fn(async () => ({ listening: h.listening })),
   },
 }));
 vi.mock("@capacitor-community/text-to-speech", () => ({

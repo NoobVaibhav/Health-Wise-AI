@@ -11,6 +11,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -28,6 +29,7 @@
    "LAB": 422,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 422,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -45,6 +47,7 @@
    "LAB": 422,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 422,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -62,6 +65,7 @@
    "LAB": 422,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 422,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -79,6 +83,7 @@
    "LAB": 422,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 422,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -96,6 +101,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -113,6 +119,7 @@
    "LAB": 422,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 422,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -132,6 +139,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -151,6 +159,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -170,6 +179,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -189,6 +199,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -208,6 +219,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -227,6 +239,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -246,6 +259,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -265,6 +279,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -284,6 +299,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -303,6 +319,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -322,6 +339,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -341,6 +359,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 409,
    "DOCTOR": 403
@@ -362,6 +381,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -381,6 +401,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -400,6 +421,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -420,6 +442,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -441,6 +464,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -458,6 +482,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -478,6 +503,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -498,6 +524,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -518,6 +545,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -538,6 +566,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -557,6 +586,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -576,6 +606,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -595,6 +626,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -614,6 +646,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -633,6 +666,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -652,6 +686,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -671,6 +706,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -690,6 +726,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -709,6 +746,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -728,6 +766,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -748,6 +787,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 422,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -765,6 +805,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -782,6 +823,7 @@
    "LAB": 404,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 404,
    "EMPLOYEE": 404,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -799,6 +841,7 @@
    "LAB": 404,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 404,
    "EMPLOYEE": 404,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -818,6 +861,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -835,6 +879,7 @@
    "LAB": 404,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 404,
    "EMPLOYEE": 404,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -852,6 +897,25 @@
    "LAB": 404,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports/{report_id}/summary.pdf",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
    "EMPLOYEE": 404,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -869,6 +933,7 @@
    "LAB": 422,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 422,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -886,6 +951,7 @@
    "LAB": 422,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 422,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -903,6 +969,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -920,6 +987,7 @@
    "LAB": 404,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 404,
    "EMPLOYEE": 404,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -939,6 +1007,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -960,6 +1029,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -981,6 +1051,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -1000,6 +1071,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -1019,6 +1091,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1038,6 +1111,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1057,6 +1131,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1076,6 +1151,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1095,6 +1171,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1114,6 +1191,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1133,6 +1211,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1152,6 +1231,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1171,6 +1251,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1190,6 +1271,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1209,6 +1291,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1228,6 +1311,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1247,6 +1331,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1266,6 +1351,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1283,6 +1369,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -1303,6 +1390,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -1322,6 +1410,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -1348,6 +1437,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -1374,6 +1464,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -1393,6 +1484,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -1412,6 +1504,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -1431,6 +1524,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -1450,6 +1544,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -1469,6 +1564,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -1488,6 +1584,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -1508,6 +1605,7 @@
    "LAB": 200,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1527,6 +1625,7 @@
    "LAB": 200,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1547,6 +1646,7 @@
    "LAB": 200,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1566,6 +1666,7 @@
    "LAB": 422,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1585,6 +1686,7 @@
    "LAB": 422,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1604,6 +1706,7 @@
    "LAB": 422,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1623,6 +1726,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1642,6 +1746,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -1661,6 +1766,7 @@
    "LAB": 200,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1680,6 +1786,7 @@
    "LAB": 404,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1699,6 +1806,7 @@
    "LAB": 422,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1718,6 +1826,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1737,6 +1846,7 @@
    "LAB": 422,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1756,6 +1866,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -1775,6 +1886,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1794,6 +1906,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1813,6 +1926,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1832,6 +1946,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1851,6 +1966,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1870,6 +1986,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1889,6 +2006,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1908,6 +2026,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -1925,6 +2044,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -1942,6 +2062,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -1959,6 +2080,7 @@
    "LAB": 422,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 422,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -1976,6 +2098,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -1993,6 +2116,7 @@
    "LAB": 404,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 404,
    "EMPLOYEE": 404,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -2012,6 +2136,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2029,6 +2154,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2048,6 +2174,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2067,6 +2194,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2086,6 +2214,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2105,6 +2234,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 201
@@ -2124,6 +2254,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2143,6 +2274,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2162,6 +2294,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2181,6 +2314,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2200,6 +2334,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -2219,6 +2354,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2238,6 +2374,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2257,6 +2394,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -2276,6 +2414,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2295,6 +2434,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -2314,6 +2454,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -2333,6 +2474,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2352,6 +2494,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2371,6 +2514,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -2390,6 +2534,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -2409,6 +2554,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2428,6 +2574,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 503
@@ -2447,6 +2594,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2466,6 +2614,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2485,6 +2634,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2504,6 +2654,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2523,6 +2674,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2542,6 +2694,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2561,6 +2714,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2580,6 +2734,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2599,6 +2754,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2618,6 +2774,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -2637,6 +2794,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2656,6 +2814,27 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/patient-assistant/voice/transcribe",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 422,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2675,6 +2854,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2694,6 +2874,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2713,6 +2894,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2732,6 +2914,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2751,6 +2934,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2770,6 +2954,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2789,6 +2974,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2808,6 +2994,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2827,6 +3014,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2846,6 +3034,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2865,6 +3054,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2884,6 +3074,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2903,6 +3094,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2922,6 +3114,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 422
@@ -2941,6 +3134,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 403
@@ -2960,6 +3154,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -2979,6 +3174,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -2998,6 +3194,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -3017,6 +3214,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -3036,6 +3234,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -3055,6 +3254,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -3074,6 +3274,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -3093,6 +3294,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -3112,6 +3314,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -3137,6 +3340,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -3156,6 +3360,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -3181,6 +3386,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -3200,6 +3406,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3219,6 +3426,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -3244,6 +3452,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -3263,6 +3472,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3286,6 +3496,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -3305,6 +3516,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3324,6 +3536,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 403
@@ -3343,6 +3556,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -3362,6 +3576,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -3381,6 +3596,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3398,6 +3614,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -3417,6 +3634,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -3436,6 +3654,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3457,6 +3676,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -3478,6 +3698,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -3497,6 +3718,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -3516,6 +3738,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 403
@@ -3536,6 +3759,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -3555,6 +3779,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -3574,6 +3799,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3591,6 +3817,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -3611,6 +3838,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3631,6 +3859,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 404,
    "ADMIN": 404,
    "DOCTOR": 403
@@ -3651,6 +3880,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -3671,6 +3901,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3691,6 +3922,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 404,
    "ADMIN": 404,
    "DOCTOR": 403
@@ -3711,6 +3943,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3731,6 +3964,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3753,6 +3987,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -3773,6 +4008,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -3793,6 +4029,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -3813,6 +4050,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 404,
    "ADMIN": 404,
    "DOCTOR": 403
@@ -3833,6 +4071,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -3852,6 +4091,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3871,6 +4111,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -3892,6 +4133,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -3912,6 +4154,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -3932,6 +4175,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -3952,6 +4196,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -3973,6 +4218,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -3993,6 +4239,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4013,6 +4260,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -4033,6 +4281,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4054,6 +4303,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4074,6 +4324,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 200,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 403
@@ -4095,6 +4346,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -4116,6 +4368,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4136,6 +4389,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -4156,6 +4410,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -4176,6 +4431,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -4197,6 +4453,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -4218,6 +4475,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -4239,6 +4497,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -4258,6 +4517,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -4277,6 +4537,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -4299,6 +4560,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4321,6 +4583,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -4342,6 +4605,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -4363,6 +4627,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4383,6 +4648,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4403,6 +4669,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4423,6 +4690,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4443,6 +4711,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4465,6 +4734,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -4487,6 +4757,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -4506,6 +4777,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -4525,6 +4797,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 403
@@ -4544,6 +4817,7 @@
    "LAB": 403,
    "INTERN": 403,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 403
@@ -4566,6 +4840,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4586,6 +4861,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4608,6 +4884,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
@@ -4630,6 +4907,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 404,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 404,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -4652,6 +4930,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 422,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 422,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4672,6 +4951,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4692,6 +4972,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4712,6 +4993,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -4732,6 +5014,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4752,6 +5035,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4772,6 +5056,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -4792,6 +5077,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4812,6 +5098,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -4832,6 +5119,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -4852,6 +5140,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 404,
    "DOCTOR": 404
@@ -4872,6 +5161,7 @@
    "LAB": 403,
    "INTERN": 422,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 422,
    "DOCTOR": 422
@@ -4892,6 +5182,7 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 200
@@ -4912,6 +5203,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -4932,6 +5224,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -4952,6 +5245,7 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
@@ -4972,9 +5266,2844 @@
    "LAB": 403,
    "INTERN": 404,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 403,
    "ADMIN": 403,
    "DOCTOR": 404
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/countersign/awaiting",
+  "public": false,
+  "roles": [
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/countersign/mine",
+  "public": false,
+  "roles": [
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 200,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/countersign/{request_id}",
+  "public": false,
+  "roles": [
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 404,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/countersign/{request_id}/approve",
+  "public": false,
+  "roles": [
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 404,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/countersign/{request_id}/return",
+  "public": false,
+  "roles": [
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 422,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/radiology/dashboard",
+  "public": false,
+  "roles": [
+   "RADIOLOGY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/radiology/worklist",
+  "public": false,
+  "roles": [
+   "EMPLOYEE",
+   "RADIOLOGY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 200,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/radiology/orders/{order_id}",
+  "public": false,
+  "roles": [
+   "RADIOLOGY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/radiology/orders/{order_id}/schedule",
+  "public": false,
+  "roles": [
+   "RADIOLOGY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/radiology/orders/{order_id}/start",
+  "public": false,
+  "roles": [
+   "RADIOLOGY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/radiology/orders/{order_id}/files",
+  "public": false,
+  "roles": [
+   "RADIOLOGY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/radiology/orders/{order_id}/report",
+  "public": false,
+  "roles": [
+   "RADIOLOGY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/radiology/orders/{order_id}/approve",
+  "public": false,
+  "roles": [
+   "RADIOLOGY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/radiology/orders/{order_id}/seen",
+  "public": false,
+  "roles": [
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 404,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/radiology/files/{file_id}",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/radiology/my-studies",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/radiology/patient/{patient_id}/studies",
+  "public": false,
+  "roles": [
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/diagnostics/tests",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "DOCTOR",
+   "EMPLOYEE",
+   "LAB",
+   "RADIOLOGY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 200,
+   "INTERN": 200,
+   "NURSE": 403,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/diagnostics/tests",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/diagnostics/tests/{test_id}/analytes",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/stock/alerts",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 200,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/stock/movements",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 200,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/batches/{batch_id}/recall",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/batches/{batch_id}/write-off",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/returns",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/stock/suppliers",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 200,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/suppliers",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/requests",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 422,
+   "PHARMACY": 422,
+   "LAB": 422,
+   "INTERN": 422,
+   "NURSE": 422,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/stock/requests",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 200,
+   "LAB": 403,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/requests/{request_id}/issue",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/requests/{request_id}/reject",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/requests/{request_id}/cancel",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/procurement/items",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 200,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 200,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/procurement/items",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/procurement/requisitions",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "NURSE",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 422,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/procurement/requisitions",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "NURSE",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 200,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 200,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/procurement/requisitions/{req_id}/decide",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/procurement/orders",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 200,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/procurement/orders",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/procurement/orders/{order_id}/approve",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/procurement/orders/{order_id}/cancel",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/procurement/orders/{order_id}/receive",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/procurement/counts",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/procurement/counts",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 200,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/procurement/counts/{count_id}/decide",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 422,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/procurement/reorder",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 200,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/procurement/consumption",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "PHARMACY"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 200,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/ot/theatres",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "DOCTOR",
+   "NURSE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/ot/patients",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 200,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/theatres",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/ot/surgeries",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 422,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/ot/surgeries/{surgery_id}",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/ot/surgeries/{surgery_id}",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 404,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/cancel",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 422,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/preop",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 422,
+   "PHARMACY": 422,
+   "LAB": 422,
+   "INTERN": 422,
+   "NURSE": 422,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/consent",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 422,
+   "PHARMACY": 422,
+   "LAB": 422,
+   "INTERN": 422,
+   "NURSE": 422,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/checklist",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 422,
+   "PHARMACY": 422,
+   "LAB": 422,
+   "INTERN": 422,
+   "NURSE": 422,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/start",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/anaesthesia",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 422,
+   "PHARMACY": 422,
+   "LAB": 422,
+   "INTERN": 422,
+   "NURSE": 422,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/op-note",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 422,
+   "PHARMACY": 422,
+   "LAB": 422,
+   "INTERN": 422,
+   "NURSE": 422,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/events",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 422,
+   "PHARMACY": 422,
+   "LAB": 422,
+   "INTERN": 422,
+   "NURSE": 422,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/consumables",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 422,
+   "PHARMACY": 422,
+   "LAB": 422,
+   "INTERN": 422,
+   "NURSE": 422,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/recovery",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/ot/surgeries/{surgery_id}/complete",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/bloodbank/rules",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/bloodbank/donors",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/donors",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/donors/{donor_id}/donations",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/bloodbank/donations",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/donations/{donation_id}/screening",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/bloodbank/stock",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/bloodbank/units",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/units/{unit_id}/discard",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/requests",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 422,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/bloodbank/requests",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 200,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/requests/{request_id}/cancel",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/requests/{request_id}/reject",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/bloodbank/requests/{request_id}/candidates",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/requests/{request_id}/crossmatch",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/requests/{request_id}/issue",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/issues/{issue_id}/verify",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/issues/{issue_id}/return",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/bloodbank/ready",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "NURSE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 200,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/bloodbank/transfusions",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "NURSE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 200,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/issues/{issue_id}/transfusion",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "NURSE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 422,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/transfusions/{transfusion_id}/verify",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "NURSE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 404,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/bloodbank/transfusions/{transfusion_id}/end",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "NURSE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 422,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/bloodbank/patient/{patient_id}/transfusions",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "DOCTOR",
+   "NURSE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/patients",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/patients/{patient_id}/overview",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/patients/{patient_id}/collect-charges",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/invoices",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/invoices",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/invoices/{invoice_id}",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/invoices/{invoice_id}/lines",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/finance/invoices/{invoice_id}/lines/{line_id}",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/invoices/{invoice_id}/discount",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/invoices/{invoice_id}/discount/approve",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/invoices/{invoice_id}/finalise",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/invoices/{invoice_id}/cancel",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/invoices/{invoice_id}/pay",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/payments/{payment_id}/receipt",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/deposits",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/refunds",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/refunds",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/refunds/{refund_id}/decide",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/packages",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/packages",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/reports/daily-cash",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/reports/outstanding",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/reports/revenue",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/my-invoices",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/claims",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/claims/summary",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/claims/{claim_id}",
+  "public": false,
+  "roles": [
+   "ADMIN",
+   "EMPLOYEE"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/claims",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/claims/{claim_id}/preauth",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/claims/{claim_id}/preauth/decision",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/claims/{claim_id}/documents/{doc_id}",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/claims/{claim_id}/submit",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/claims/{claim_id}/decision",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/claims/{claim_id}/settle",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 422,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/integrations/status",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/integrations/outbox",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/integrations/reminders/run",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/integrations/outbox/dispatch",
+  "public": false,
+  "roles": [
+   "ADMIN"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 200,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/integrations/fhir/patients/{patient_id}/bundle",
+  "public": false,
+  "roles": [
+   "DOCTOR"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 403,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/integrations/fhir/my-bundle",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/notifications",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 200,
+   "LAB": 200,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/notifications/unread-count",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 200,
+   "LAB": 200,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/notifications/read-all",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 200,
+   "LAB": 200,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/notifications/test",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 200,
+   "LAB": 200,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/notifications/{notification_id}/read",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/notifications/{notification_id}/dismiss",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/notifications/preferences",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 200,
+   "LAB": 200,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/notifications/preferences",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 200,
+   "LAB": 200,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/notifications/push/config",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 200,
+   "LAB": 200,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/notifications/devices",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 200,
+   "LAB": 200,
+   "INTERN": 200,
+   "NURSE": 200,
+   "RADIOLOGY": 200,
+   "EMPLOYEE": 200,
+   "ADMIN": 200,
+   "DOCTOR": 200
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/notifications/devices",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 422,
+   "PHARMACY": 422,
+   "LAB": 422,
+   "INTERN": 422,
+   "NURSE": 422,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 422
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/notifications/devices/{device_id}",
+  "public": false,
+  "roles": "ANY LOGGED-IN",
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 404,
+   "LAB": 404,
+   "INTERN": 404,
+   "NURSE": 404,
+   "RADIOLOGY": 404,
+   "EMPLOYEE": 404,
+   "ADMIN": 404,
+   "DOCTOR": 404
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/notifications/unsubscribe",
+  "public": true,
+  "roles": "PUBLIC",
+  "results": {
+   "none": 422,
+   "PATIENT": 422,
+   "PHARMACY": 422,
+   "LAB": 422,
+   "INTERN": 422,
+   "NURSE": 422,
+   "RADIOLOGY": 422,
+   "EMPLOYEE": 422,
+   "ADMIN": 422,
+   "DOCTOR": 422
   }
  },
  {
@@ -4994,9 +8123,150 @@
    "LAB": 403,
    "INTERN": 200,
    "NURSE": 403,
+   "RADIOLOGY": 403,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/medicine/schedules",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/medicine/schedules/{schedule_id}/confirm",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/medicine/today",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/medicine/doses/{dose_id}/taken",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/medicine/doses/{dose_id}/skip",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/medicine/doses/{dose_id}/snooze",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 404,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/medicine/adherence",
+  "public": false,
+  "roles": [
+   "PATIENT"
+  ],
+  "results": {
+   "none": 401,
+   "PATIENT": 200,
+   "PHARMACY": 403,
+   "LAB": 403,
+   "INTERN": 403,
+   "NURSE": 403,
+   "RADIOLOGY": 403,
+   "EMPLOYEE": 403,
+   "ADMIN": 403,
+   "DOCTOR": 403
   }
  },
  {
@@ -5011,6 +8281,7 @@
    "LAB": 200,
    "INTERN": 200,
    "NURSE": 200,
+   "RADIOLOGY": 200,
    "EMPLOYEE": 200,
    "ADMIN": 200,
    "DOCTOR": 200
