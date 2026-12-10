@@ -29,6 +29,14 @@ Rules that run through the whole project:
 - **Doctor has the final word.** AI text is labelled "AI-generated"; doctor content is labelled "Doctor's Note / Recommendation".
 - **Strict role-based access** (see matrix in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) and an **audit log** of important actions.
 
+### Patient notifications, medicine reminders and files
+
+The notification centre provides role-scoped updates for appointments, reports, prescriptions and other hospital events. Patients can manage notification categories, quiet hours and delivery preferences. External delivery is opt-in and log-only by default; push and email require provider configuration. Messages sent outside the app use generic text to avoid exposing clinical details on a lock screen.
+
+Patients can review proposed medicine schedules, confirm reminder times, and mark doses as taken, snoozed or skipped. The Android app also supports opt-in local medicine reminders that can ring without an internet connection; they use generic notification text. See [docs/NOTIFICATIONS.md](docs/NOTIFICATIONS.md) for channel setup, privacy details and limitations.
+
+Supported report files can be viewed or downloaded in the app, and report summaries can be exported as PDFs. Access follows the same patient and staff permissions as the report screens.
+
 ### Any kind of report, with suggestions for doctors and tips for patients
 
 Uploads are not limited to lab tables. The system also reads **X-ray / CT / MRI / ultrasound reports, ECGs, biopsy reports, discharge
@@ -50,20 +58,28 @@ safety filter (no diagnosis, no doses, no "you have ...") and the rule-based res
 ## 2. Tech stack
 
 Backend: Python, FastAPI, SQLAlchemy, Pydantic, JWT + bcrypt, pypdf / pypdfium2, Tesseract OCR (pytesseract), PostgreSQL (SQLite for dev).
-Frontend: React, Vite, Tailwind CSS, React Router, Axios, Recharts.
+Frontend: React, Vite, Tailwind CSS, React Router, Axios, Recharts. Android app: Capacitor.
 
 ## 3. Folder structure
 
 ```
-backend/app/{main.py, core/, database/, schemas/, routers/, services/, utils/, seed_demo.py}
-backend/tests/       106 automated tests          backend/schema.sql   PostgreSQL schema
-frontend/src/{components, pages/{auth,admin,doctor,employee,patient,pharmacy,shared}, services, context, routes}
-docs/                ARCHITECTURE.md, SRS.md, PROJECT_REPORT.md
+backend/app/         FastAPI application, APIs, services, schemas and database models
+backend/tests/       Backend pytest suite
+backend/schema.sql   PostgreSQL schema
+frontend/src/        React app, pages, components, services and tests
+frontend/android/    Capacitor Android project
+docs/                Architecture, feature guides, SRS and project report
 ```
 
 ## 4. Run locally
 
-Requirements: Python 3.11+, Node 20+, (optional) Tesseract OCR.
+Requirements: Python 3.11+, Node 20+, (optional) Tesseract OCR. Create the local backend environment file from the example before starting the API:
+
+```powershell
+if (-not (Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
+```
+
+Edit `backend/.env` locally as needed. Set `JWT_SECRET` to a unique random value of at least 32 characters and add optional API keys only if you use those integrations. The file is ignored by Git; never commit API keys, passwords or other secret values. Keep `OTP_DEMO_MODE=true` only for local demos; use `false` outside development.
 
 ```bash
 cd backend
@@ -96,10 +112,12 @@ Created by `python -m app.seed_demo`. They are people only: **no reports, histor
 
 Public sign-up is closed. On a brand new database with no users, the login page offers to create the first administrator.
 
-### Environment variables (`backend/.env`, see `.env.example`)
+### Environment variables (`backend/.env`, see `backend/.env.example`)
 
-`DATABASE_URL` (empty = SQLite; PostgreSQL: `postgresql+psycopg2://user:pass@host:5432/db`), `JWT_SECRET`, `LLM_API_KEY` (optional),
-`UPLOAD_DIR`, `MAX_FILE_SIZE`, `TESSERACT_CMD` (optional), `CORS_ORIGINS`.
+Main settings include `DATABASE_URL` (empty = SQLite; PostgreSQL: `postgresql+psycopg2://user:pass@host:5432/db`), `JWT_SECRET`,
+`LLM_API_KEY` and `GEMINI_API_KEY` (optional model integrations), `GEMINI_MODEL`, `UPLOAD_DIR`, `MAX_FILE_SIZE`, `TESSERACT_CMD` (optional),
+`CORS_ORIGINS`, and `OTP_DEMO_MODE`. Notification channel settings such as VAPID and SMTP credentials are optional; see
+[docs/NOTIFICATIONS.md](docs/NOTIFICATIONS.md). Use a secret manager or deployment environment for production credentials.
 
 ### OCR (only for scans and photos)
 
@@ -142,20 +160,36 @@ The evaluator uses only the held-out 20% of question rows, checks canonical/para
 
 The current held-out run has low retrieval coverage (7.4%) and 4.3% static-answer accuracy across all static cases. Treat this lexical Q&A layer as a prototype, not a production-quality general question-answering system; unmatched questions fall through to the existing assistant behavior. The evaluation report lists failures for manual review.
 
+### Notifications and medicine reminders
+
+The notification centre and medicine schedule are available from the app. A medicine reminder schedule remains proposed until the patient confirms it; ambiguous prescription instructions are not guessed. Patients can record doses as taken, snoozed or skipped. Local Android reminders are optional and separate from server push. See [docs/NOTIFICATIONS.md](docs/NOTIFICATIONS.md) before enabling external delivery or demonstrating reminders.
+
 ## 6. Tests
 
 ```bash
 cd backend
 python -m pytest -q
 ```
-Covers authentication, role permissions, patient privacy, upload (PDF, OCR path, invalid files), parameter and reference-range extraction,
-status rules, doctor review, notes, recommendations, prescriptions, dispensing and stock, appointments, comparison, trends, timeline, dashboards, audit log, safety filter.
+Covers backend authentication, role permissions, patient privacy, report processing, notifications, medicine schedules, file access and other hospital workflows. Frontend tests use Vitest:
+
+```bash
+cd frontend
+npm test
+```
 
 ## 7. Docker
 
-```bash
+In PowerShell:
+
+```powershell
+if (-not (Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
+if (-not (Test-Path .env)) { Copy-Item backend\.env.example .env }
 docker compose up --build       # open http://localhost:8080
 ```
+Docker Compose reads the root `.env` for variable interpolation and loads `backend/.env` into the backend service. Set the same `JWT_SECRET`
+and any optional model API keys in the root `.env`; edit both files as needed. Both `.env` files are ignored by Git. The Compose PostgreSQL
+credentials and fallback JWT secret are development defaults only; replace them before any shared or production deployment.
+
 Services: `frontend` (nginx), `backend` (FastAPI + Tesseract), `postgres`. Seed demo accounts with
 `docker compose exec backend python -m app.seed_demo`.
 
@@ -170,4 +204,4 @@ Services: `frontend` (nginx), `backend` (FastAPI + Tesseract), `postgres`. Seed 
 
 ## 9. Future scope
 
-Mobile app, telemedicine, online appointment booking, lab/insurance/billing integration, multilingual support, voice assistant, hospital-wide analytics, e-prescription signing.
+Telemedicine, external lab/insurance/payment-provider integrations, broader hospital-wide analytics, digital prescription signing, native Android/iOS push delivery, and clinician-reviewed translations for clinical content.
